@@ -1442,6 +1442,98 @@
     }
   }
 
+
+  /* ── 8. HERO WOW: tilt, parallax chips, spotlight, rest ring, counters, gallery reveal ── */
+  function initHeroWow() {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const fine = window.matchMedia('(pointer: fine)').matches;
+    const hero = document.getElementById('hero');
+    const showcase = document.getElementById('hero-showcase');
+    const phone = document.querySelector('#phone-3d .real-phone');
+    const spot = document.getElementById('hero-spotlight');
+    const chips = showcase ? showcase.querySelectorAll('.float-chip') : [];
+
+    if (hero && fine && !reduce) {
+      let raf = 0, lx = 0, ly = 0;
+      hero.addEventListener('pointermove', (e) => {
+        lx = e.clientX; ly = e.clientY;
+        if (raf) return;
+        raf = requestAnimationFrame(() => {
+          raf = 0;
+          const r = hero.getBoundingClientRect();
+          if (spot) {
+            spot.style.setProperty('--sx', `${((lx - r.left) / r.width) * 100}%`);
+            spot.style.setProperty('--sy', `${((ly - r.top) / r.height) * 100}%`);
+          }
+          if (showcase && phone) {
+            const sr = showcase.getBoundingClientRect();
+            const nx = Math.max(-1, Math.min(1, (lx - (sr.left + sr.width / 2)) / (sr.width / 2)));
+            const ny = Math.max(-1, Math.min(1, (ly - (sr.top + sr.height / 2)) / (sr.height / 2)));
+            phone.style.setProperty('--ry', `${nx * 10}deg`);
+            phone.style.setProperty('--rx', `${-ny * 8}deg`);
+            chips.forEach((c) => { c.style.setProperty('--mx', String(-nx)); c.style.setProperty('--my', String(-ny)); });
+          }
+        });
+      });
+      hero.addEventListener('pointerleave', () => {
+        if (phone) { phone.style.setProperty('--rx', '0deg'); phone.style.setProperty('--ry', '0deg'); }
+        chips.forEach((c) => { c.style.setProperty('--mx', '0'); c.style.setProperty('--my', '0'); });
+      });
+    }
+
+    // Rest ring countdown 1:30 → 0:00, then loops
+    const ring = document.getElementById('hero-rest-ring');
+    const timeEl = document.getElementById('hero-rest-time');
+    if (ring && timeEl) {
+      const C = 97.4, total = 90;
+      let left = total;
+      const tick = () => {
+        const m = Math.floor(left / 60), sec = left % 60;
+        timeEl.textContent = left === 0 ? 'Go!' : `${m}:${String(sec).padStart(2, '0')}`;
+        ring.style.strokeDashoffset = String(C * (1 - left / total));
+        left = left === 0 ? total : left - 1;
+      };
+      tick();
+      if (!reduce) setInterval(tick, 1000);
+    }
+
+    // Count-up for trust numbers
+    document.querySelectorAll('[data-count]').forEach((el) => {
+      const target = parseInt(el.getAttribute('data-count'), 10) || 0;
+      const suffix = el.getAttribute('data-suffix') || '';
+      if (reduce) return;
+      const start = performance.now() + 1300, dur = 1400;
+      el.textContent = '0' + suffix;
+      const step = (now) => {
+        const t = Math.min(1, Math.max(0, (now - start) / dur));
+        const eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = Math.round(target * eased) + suffix;
+        if (t < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+
+    // Store gallery reveal + mobile dots
+    const shots = document.querySelectorAll('.store-shot');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+      }, { threshold: 0.15 });
+      shots.forEach((s) => io.observe(s));
+    } else {
+      shots.forEach((s) => s.classList.add('in'));
+    }
+    const gallery = document.getElementById('store-gallery');
+    const dots = document.querySelectorAll('#store-dots i');
+    if (gallery && dots.length) {
+      gallery.addEventListener('scroll', () => {
+        const w = gallery.scrollWidth - gallery.clientWidth;
+        const idx = w > 0 ? Math.round((gallery.scrollLeft / w) * (dots.length - 1)) : 0;
+        dots.forEach((d, i) => d.classList.toggle('on', i === idx));
+      }, { passive: true });
+    }
+  }
+
   /* ── BOOTSTRAP ── */
   document.addEventListener('DOMContentLoaded', () => {
     initThemeControls();
@@ -1451,5 +1543,6 @@
     initWalkingKettle();
     initFuzzyDemo();
     initMascotStudioAndWaitlist();
+    initHeroWow();
   });
 })();
