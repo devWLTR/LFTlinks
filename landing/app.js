@@ -468,7 +468,7 @@
   /* ── 2b. SHARED BOARD BACKEND (Firebase Firestore + Auth). Off until landing/firebase-config.js is filled in. ── */
   const FB_CFG = window.LFT_FIREBASE || {};
   const CLOUD = Boolean(FB_CFG.apiKey && FB_CFG.projectId);
-  const ADMIN_EMAIL = 'wltr.dev@gmail.com';
+  const ADMIN_EMAIL = 'hamalainenwaltteri@gmail.com';
   const cloud = { uid: null, email: null, isAdmin: false, db: null, auth: null, fs: null, au: null, comments: {}, voteChecked: new Set(), err: '' };
 
   function cloudAuthorName() {

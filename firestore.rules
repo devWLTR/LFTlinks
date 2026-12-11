@@ -5,7 +5,7 @@ service cloud.firestore {
     function signedIn() { return request.auth != null; }
     function isAdmin() {
       return signedIn()
-        && request.auth.token.email == 'wltr.dev@gmail.com'
+        && request.auth.token.email == 'hamalainenwaltteri@gmail.com'
         && request.auth.token.email_verified == true;
     }
     function ideaPath(id) { return /databases/$(database)/documents/ideas/$(id); }
