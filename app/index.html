@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="midnight">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LFT — Less Friction Training · Liquid-Glass Gym Tracker</title>
+  <meta name="description" content="Log your set in two taps, pocket the phone, and lift. Zero ads, no streak guilt, smart progression, Kettle home screen widgets, and a community-driven Feature Board." />
+  <meta name="theme-color" content="#09090B" id="meta-theme-color" />
+  <meta property="og:title" content="LFT — Lift. Focus. Thrive." />
+  <meta property="og:description" content="The zero-friction, liquid-glass gym workout tracker. Shape our roadmap directly on the live Feature Board." />
+  <meta property="og:image" content="assets/icon.png" />
+  <link rel="icon" type="image/png" href="assets/icon.png" />
+
+  <!-- Bundled typeface equivalents from LFT (Inter, Plus Jakarta Sans, Space Grotesk) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- LFT Ambient Liquid Glass Background Orbs -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+    <div class="ambient-orb orb-4"></div>
+    <div class="ambient-noise"></div>
+  </div>
+
+  <!-- Sticky Liquid Glass Navigation -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="#top" class="brand-link" aria-label="LFT Home">
+        <img src="assets/logo.png" alt="LFT barbell logo" class="brand-logo" />
+        <span class="brand-wordmark">LFT</span>
+        <span class="brand-tag">Less Friction</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary">
+        <a href="#how-it-works">How it works</a>
+        <a href="#features">Features</a>
+        <a href="#widgets">Kettle &amp; Widgets</a>
+        <a href="#feature-board" class="nav-board-link">
+          Feature Board
+          <span class="nav-pill-count" id="nav-board-count">11</span>
+        </a>
+        <a href="#pricing">Pricing</a>
+        <a href="#story">Story</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="theme-dropdown-wrap">
+          <button type="button" class="glass-chip theme-trigger" id="theme-trigger" aria-expanded="false" aria-controls="theme-popover">
+            <span class="swatch-dot" id="active-accent-dot"></span>
+            <span id="active-theme-label">Midnight</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </button>
+
+          <!-- Live App Appearance Switcher (Matches LFT Settings -> Appearance) -->
+          <div class="glass-card theme-popover" id="theme-popover" role="dialog" aria-label="Try LFT themes and accents" hidden>
+            <div class="popover-section">
+              <div class="popover-label-row">
+                <span class="settings-label">THEME</span>
+                <span class="popover-hint">Live preview</span>
+              </div>
+              <div class="theme-mini-grid" id="theme-grid"></div>
+            </div>
+            <div class="popover-section">
+              <div class="popover-label-row">
+                <span class="settings-label">ACCENT</span>
+                <span class="popover-hint" id="popover-split-hint">Long-press: splits match</span>
+              </div>
+              <div class="accent-mini-grid" id="accent-grid"></div>
+            </div>
+          </div>
+        </div>
+
+        <a href="https://play.google.com/store/apps/details?id=com.liquidlift.app" target="_blank" rel="noopener" class="btn-primary btn-sm">
+          Get LFT
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 1. HERO SECTION -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-pill">
+            <span class="pulse-dot"></span>
+            <span>Live on Google Play</span>
+            <span class="eyebrow-sep">·</span>
+            <a href="#waitlist-box" class="eyebrow-link">iOS beta waitlist open →</a>
+          </div>
+
+          <h1 class="hero-title">
+            Log your set in two taps.
+            <span class="hero-accent-line">Pocket the phone. Lift.</span>
+          </h1>
+
+          <p class="hero-sub">
+            Most workout apps feel like spreadsheet homework or noisy social feeds full of streak shame.
+            <strong>LFT</strong> gives you liquid-glass Focus cards, exact plate math for <em>your</em> gym,
+            smart progressive overload, and a tiny kettlebell buddy cheering you on.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="https://play.google.com/store/apps/details?id=com.liquidlift.app" target="_blank" rel="noopener" class="btn-primary btn-lg">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M3.61 1.814L13.793 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.33V3.144c0-.517.224-.998.61-1.33zm10.89 10.893l2.78 2.78-11.27 6.42 8.49-9.2zm3.67-1.995l2.58 1.47c.83.474.83 1.662 0 2.136l-2.58 1.47-2.97-2.97 2.97-2.106zM6.01 2.093l11.27 6.42-2.78 2.78-8.49-9.2z"/>
+              </svg>
+              <span>Download on Google Play</span>
+            </a>
+            <a href="#feature-board" class="btn-glass btn-lg">
+              <span>Vote on Next Features</span>
+              <span class="inline-badge" id="hero-vote-badge">Live Board</span>
+            </a>
+          </div>
+
+          <!-- Chris Raroque Step 0 / Step 3: Waitlist & Release Drop Capture -->
+          <div class="glass-card waitlist-card" id="waitlist-box">
+            <div class="waitlist-head">
+              <span class="waitlist-badge">iOS &amp; MAJOR DROPS</span>
+              <span class="waitlist-sub">Get early TestFlight access + monthly builder notes from Waltteri.</span>
+            </div>
+            <form id="waitlist-form" class="waitlist-form" novalidate>
+              <input
+                type="email"
+                id="waitlist-email"
+                placeholder="you@domain.com"
+                autocomplete="email"
+                required
+                aria-label="Email for iOS waitlist and release updates"
+              />
+              <button type="submit" class="btn-primary btn-sm">Join Waitlist</button>
+            </form>
+            <p class="waitlist-feedback" id="waitlist-feedback" hidden></p>
+          </div>
+
+          <!-- Zero-fluff trust strip -->
+          <div class="trust-strip" aria-label="Core promises">
+            <div class="trust-item">
+              <span class="trust-num">0</span>
+              <span class="trust-label">Ads or data brokers</span>
+            </div>
+            <div class="trust-divider"></div>
+            <div class="trust-item">
+              <span class="trust-num">350+</span>
+              <span class="trust-label">Lifts &amp; fuzzy aliases</span>
+            </div>
+            <div class="trust-divider"></div>
+            <div class="trust-item">
+              <span class="trust-num">10s</span>
+              <span class="trust-label">Hevy &amp; Strong CSV import</span>
+            </div>
+            <div class="trust-divider"></div>
+            <div class="trust-item">
+              <span class="trust-num">100%</span>
+              <span class="trust-label">Offline &amp; Guest ready</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Live LFT Phone Simulator -->
+        <div class="hero-stage">
+          <div class="phone-glow" aria-hidden="true"></div>
+          <div class="phone-frame" id="hero-phone" aria-label="Interactive LFT App Preview">
+            <div class="phone-notch" aria-hidden="true">
+              <span class="phone-speaker"></span>
+              <span class="phone-camera"></span>
+            </div>
+
+            <div class="phone-screen">
+              <!-- Phone status & mode switcher -->
+              <div class="phone-topbar">
+                <span class="phone-clock">18:42</span>
+                <div class="phone-segmented" role="tablist" aria-label="Preview screens">
+                  <button type="button" class="seg-btn active" data-screen="focus" role="tab" aria-selected="true">Focus</button>
+                  <button type="button" class="seg-btn" data-screen="splits" role="tab" aria-selected="false">Splits</button>
+                  <button type="button" class="seg-btn" data-screen="widget" role="tab" aria-selected="false">Widgets</button>
+                </div>
+                <span class="phone-rest-pill" id="phone-rest-pill" title="Rest timer">90s</span>
+              </div>
+
+              <!-- Screen 1: Interactive Focus Workout Card -->
+              <div class="phone-pane active" id="pane-focus">
+                <div class="phone-workout-header">
+                  <div>
+                    <div class="phone-kicker">PUSH DAY · FOCUS</div>
+                    <div class="phone-workout-title">Bench Press</div>
+                  </div>
+                  <div class="phone-vol-pill">
+                    <span id="sim-vol">1,440</span> kg
+                  </div>
+                </div>
+
+                <div class="sim-glass-card">
+                  <div class="sim-set-meta">
+                    <span id="sim-set-label">Set 3 of 4</span>
+                    <span class="sim-prev-hint">Last time: 80 kg × 6</span>
+                  </div>
+
+                  <div class="sim-controls-grid">
+                    <div class="sim-metric-box">
+                      <span class="sim-metric-caption">WEIGHT (KG)</span>
+                      <div class="sim-stepper">
+                        <button type="button" class="sim-step-btn" id="sim-w-minus" aria-label="Decrease weight">−</button>
+                        <span class="sim-big-num" id="sim-weight">82.5</span>
+                        <button type="button" class="sim-step-btn" id="sim-w-plus" aria-label="Increase weight">+</button>
+                      </div>
+                      <span class="sim-plate-readout" id="sim-plates">Per side: 25 + 5 + 1.25</span>
+                    </div>
+
+                    <div class="sim-metric-box">
+                      <span class="sim-metric-caption">REPS</span>
+                      <div class="sim-stepper">
+                        <button type="button" class="sim-step-btn" id="sim-r-minus" aria-label="Decrease reps">−</button>
+                        <span class="sim-big-num" id="sim-reps">6</span>
+                        <button type="button" class="sim-step-btn" id="sim-r-plus" aria-label="Increase reps">+</button>
+                      </div>
+                      <span class="sim-plate-readout" id="sim-e1rm">Est. 1RM · 99 kg</span>
+                    </div>
+                  </div>
+
+                  <button type="button" class="btn-primary sim-log-btn" id="sim-log-btn">
+                    <span>Log Set</span>
+                    <span class="sim-check">✓</span>
+                  </button>
+
+                  <div class="sim-logged-toast" id="sim-toast" aria-live="polite">
+                    Try tapping + to 85 kg and logging a PR!
+                  </div>
+                </div>
+
+                <!-- Completed sets pills -->
+                <div class="sim-history-pills" id="sim-set-pills">
+                  <span class="set-done-pill">1 · 80 kg × 6 ✓</span>
+                  <span class="set-done-pill">2 · 82.5 kg × 6 ✓</span>
+                </div>
+
+                <canvas id="pr-confetti-canvas" class="pr-confetti-canvas" width="340" height="440" aria-hidden="true"></canvas>
+              </div>
+
+              <!-- Screen 2: Splits & Long-Press Accent Matching -->
+              <div class="phone-pane" id="pane-splits" hidden>
+                <div class="phone-workout-header">
+                  <div>
+                    <div class="phone-kicker">12 BUILT-IN SPLITS</div>
+                    <div class="phone-workout-title">Ready to lift</div>
+                  </div>
+                  <button type="button" class="sim-match-toggle" id="sim-split-color-toggle">
+                    Match accent
+                  </button>
+                </div>
+
+                <div class="sim-splits-stack" id="sim-splits-stack">
+                  <div class="sim-split-card" data-default-color="#FF453A">
+                    <div class="split-tag">LAST USED · 5 LIFTS</div>
+                    <div class="split-name">Push Day</div>
+                    <div class="split-sub">Chest, Shoulders &amp; Triceps</div>
+                  </div>
+                  <div class="sim-split-card" data-default-color="#0A84FF">
+                    <div class="split-tag">NEXT IN ROTATION</div>
+                    <div class="split-name">Pull Day</div>
+                    <div class="split-sub">Back, Rear Delts &amp; Biceps</div>
+                  </div>
+                  <div class="sim-split-card" data-default-color="#BF5AF2">
+                    <div class="split-tag">LOWER BODY</div>
+                    <div class="split-name">Leg Day</div>
+                    <div class="split-sub">Quads, Hamstrings &amp; Calves</div>
+                  </div>
+                </div>
+                <p class="sim-pane-footnote">Pro tip: Long-press any accent swatch on this page to tint all splits!</p>
+              </div>
+
+              <!-- Screen 3: Home Screen Kettle Widgets -->
+              <div class="phone-pane" id="pane-widget" hidden>
+                <div class="phone-workout-header">
+                  <div>
+                    <div class="phone-kicker">HOME SCREEN BUDDY</div>
+                    <div class="phone-workout-title">2×2 &amp; 4×2 Widgets</div>
+                  </div>
+                </div>
+
+                <div class="sim-widget-4x2">
+                  <div class="w4-left">
+                    <div class="w4-streak">🔥 6w</div>
+                    <div class="w4-sub">week streak</div>
+                    <img src="assets/mascot_babypink.png" alt="Kettle widget mascot" class="w4-mascot" id="phone-widget-mascot" />
+                    <div class="w4-dots">
+                      <span class="on"></span><span class="on"></span><span class="today"></span><span></span><span></span><span></span><span></span>
+                    </div>
+                  </div>
+                  <div class="w4-right">
+                    <div class="w4-top-count">2/3 THIS WEEK</div>
+                    <div class="w4-title">Gym o'clock?</div>
+                    <div class="w4-caption">1 workout left to lock week 6</div>
+                    <div class="w4-btn">▶ Start Workout</div>
+                  </div>
+                </div>
+
+                <div class="sim-widget-row-small">
+                  <div class="sim-widget-2x2">
+                    <div class="w2-top"><span>🔥 6w</span><span>3/3</span></div>
+                    <div class="w2-ring">
+                      <img src="assets/mascot_cobalt_flex.png" alt="Flexing Kettle" />
+                    </div>
+                    <div class="w2-status">Absolute unit</div>
+                  </div>
+                  <div class="sim-widget-blurb">
+                    <strong>Zero streak guilt.</strong>
+                    <span>Hit your weekly target (e.g. 3×/week) on your own schedule. Rest days never break your streak.</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Interactive Walking Kettle Promenade at bottom of phone -->
+              <div class="phone-promenade" id="kettle-promenade" title="Tap Kettle to make him jump!">
+                <div class="kettle-speech" id="kettle-speech" hidden>Lift with me!</div>
+                <canvas id="kettle-canvas" width="310" height="72" aria-label="Interactive walking Kettle mascot — tap to jump"></canvas>
+                <div class="promenade-hint">Tap Kettle 👋</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick live theme pills under phone -->
+          <div class="phone-caption-bar">
+            <span class="caption-label">Try LFT skins live:</span>
+            <div class="quick-theme-pills" id="hero-quick-themes"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. HOW IT WORKS — 3 SIMPLE STEPS (Chris Raroque clarity framework) -->
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">HOW IT WORKS</span>
+          <h2 class="section-title">Designed for sweaty thumbs, not desk chairs.</h2>
+          <p class="section-sub">Three effortless steps from walking through the gym door to watching your strength curve climb.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="glass-card step-card">
+            <div class="step-num">01</div>
+            <h3>Pick a split — or start empty</h3>
+            <p>
+              Swipe vertically through 12 built-in splits (PPL, Upper/Lower, Full Body, Dumbbell-only, Glutes &amp; Legs, or Outdoor/Treadmill Run) or tap <strong>Empty Workout</strong> and add lifts on the fly. Coming from Hevy or Strong? Import years of CSV logs in 10 seconds.
+            </p>
+            <div class="step-chip-row">
+              <span class="mini-pill">12 Built-in Splits</span>
+              <span class="mini-pill">Hevy &amp; Strong CSV</span>
+            </div>
+          </article>
+
+          <article class="glass-card step-card">
+            <div class="step-num">02</div>
+            <h3>Swipe lifts. Pinch for overview.</h3>
+            <p>
+              One big, distraction-free card per exercise. Swipe up for your next movement, two-finger pinch to reorder or chain <strong>Supersets</strong>, and let LFT calculate exact plates per side for your gym’s bar weight and cable ratio.
+            </p>
+            <div class="step-chip-row">
+              <span class="mini-pill">Vertical Focus Flow</span>
+              <span class="mini-pill">Lock-Screen Rest Timer</span>
+            </div>
+          </article>
+
+          <article class="glass-card step-card">
+            <div class="step-num">03</div>
+            <h3>Progress without streak shame</h3>
+            <p>
+              Hit all target reps? LFT nudges weight up next session. Took two weeks off for life or vacation? LFT suggests a smart ~10% deload instead of scolding you — and celebrates every new PR with confetti and shareable recaps.
+            </p>
+            <div class="step-chip-row">
+              <span class="mini-pill">Auto Overload &amp; Deload</span>
+              <span class="mini-pill">Monthly LFT Rewind</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE FEATURES & REAL SCREENSHOT SHOWCASE -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">SIMPLE ON TOP · SMART UNDERNEATH</span>
+          <h2 class="section-title">Every detail obsessed over. Zero bloat added.</h2>
+          <p class="section-sub">Play with the real tools built into LFT right here in your browser.</p>
+        </div>
+
+        <!-- Interactive Bento Row -->
+        <div class="bento-grid">
+          <!-- Bento 1: Interactive Symmetric Plate Calculator -->
+          <div class="glass-card bento-card bento-wide">
+            <div class="bento-top">
+              <div>
+                <span class="settings-label">EXACT PLATE MATH</span>
+                <h3>Calibrated to <em>your</em> gym’s bars &amp; machines</h3>
+                <p class="bento-desc">Switch between main gym, campus gym, or home garage. LFT remembers your 20 kg Olympic bar, 15 kg Smith carriage, 10 kg EZ-bar, and 0.5× dual-pulley cables.</p>
+              </div>
+            </div>
+
+            <div class="plate-calc-demo">
+              <div class="plate-controls">
+                <div class="bar-selector" role="group" aria-label="Barbell base weight">
+                  <button type="button" class="glass-chip active" data-bar="20">Olympic 20 kg</button>
+                  <button type="button" class="glass-chip" data-bar="15">Smith / 15 kg</button>
+                  <button type="button" class="glass-chip" data-bar="10">EZ-Bar 10 kg</button>
+                </div>
+                <div class="plate-weight-slider">
+                  <label for="plate-slider">Target lift: <strong id="plate-target-label">100 kg</strong></label>
+                  <input type="range" id="plate-slider" min="20" max="220" step="2.5" value="100" />
+                </div>
+              </div>
+
+              <div class="barbell-visualizer" aria-live="polite">
+                <div class="barbell-shaft-left"></div>
+                <div class="barbell-collar"></div>
+                <div class="barbell-plates" id="barbell-plates"></div>
+                <div class="barbell-sleeve-end"></div>
+              </div>
+              <div class="plate-summary" id="plate-summary">Each side: 25 kg + 15 kg</div>
+            </div>
+          </div>
+
+          <!-- Bento 2: Fuzzy Search Demo -->
+          <div class="glass-card bento-card">
+            <span class="settings-label">350+ EXERCISES &amp; ALIASES</span>
+            <h3>Finds lifts how lifters actually type</h3>
+            <p class="bento-desc">Abbreviations, typos, or Finnish &amp; English gym slang — ranked by what you lift most.</p>
+
+            <div class="fuzzy-demo">
+              <div class="fuzzy-input-wrap">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" id="fuzzy-input" value="rdl" placeholder="Try: bp, ohp, rdl, kyykky, lat..." aria-label="Try LFT exercise fuzzy search" />
+              </div>
+              <div class="fuzzy-chips">
+                <button type="button" class="fuzzy-try" data-q="bp">bp</button>
+                <button type="button" class="fuzzy-try" data-q="ohp">ohp</button>
+                <button type="button" class="fuzzy-try" data-q="db inc">db inc</button>
+                <button type="button" class="fuzzy-try" data-q="kyykky">kyykky</button>
+                <button type="button" class="fuzzy-try" data-q="penkki">penkki</button>
+              </div>
+              <ul class="fuzzy-results" id="fuzzy-results"></ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Real Store Screenshots Strip -->
+        <div class="shots-grid">
+          <figure class="glass-card shot-card">
+            <img src="assets/shot_beginners.png" alt="LFT — The gym app for beginners: No shame, no streaks, just progress" loading="lazy" />
+          </figure>
+          <figure class="glass-card shot-card">
+            <img src="assets/shot_pr_party.png" alt="Every PR gets a celebration in LFT" loading="lazy" />
+          </figure>
+          <figure class="glass-card shot-card">
+            <img src="assets/shot_rest_days.png" alt="Rest days are progress too — weekly plan without streak guilt" loading="lazy" />
+          </figure>
+          <figure class="glass-card shot-card">
+            <img src="assets/shot_your_gym.png" alt="Custom bar weights and cable ratios for every gym" loading="lazy" />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. KETTLE BUDDY & WIDGET STUDIO -->
+    <section class="section" id="widgets">
+      <div class="container">
+        <div class="glass-card mascot-showcase">
+          <div class="mascot-copy">
+            <span class="section-kicker">MEET KETTLE · YOUR HOME SCREEN BUDDY</span>
+            <h2>A tiny gym partner who hypes you up (and respects rest days).</h2>
+            <p>
+              Pin LFT’s native <strong>2×2</strong> or <strong>4×2</strong> widget to your home screen. Kettle reflects your weekly goal ring in real time — rocking sunglasses when your week is locked in, cheering after a session, or giving a gentle Sunday nudge before your weekly streak resets.
+            </p>
+
+            <div class="mascot-picker-label">PICK KETTLE'S COLOUR</div>
+            <div class="mascot-color-row" id="mascot-color-row">
+              <button type="button" class="mascot-swatch active" data-img="assets/mascot_babypink.png" data-name="Baby Pink" data-mood="Gym o'clock? · 2 left this week" style="--sw:#FFB6C1" aria-label="Baby Pink Kettle"></button>
+              <button type="button" class="mascot-swatch" data-img="assets/mascot_cobalt_flex.png" data-name="Cobalt Flex" data-mood="Absolute unit 🔥 · 4/4 this week. Streak safe." style="--sw:#5CA8FF" aria-label="Cobalt Flex Kettle"></button>
+              <button type="button" class="mascot-swatch" data-img="assets/mascot_ember.png" data-name="Ember" data-mood="One more set! · Push Day ready" style="--sw:#FF6B3D" aria-label="Ember Kettle"></button>
+              <button type="button" class="mascot-swatch" data-img="assets/mascot_lilac.png" data-name="Lilac" data-mood="Rest day zen · Recover and reset" style="--sw:#C3B1E1" aria-label="Lilac Kettle"></button>
+              <button type="button" class="mascot-swatch" data-img="assets/mascot_peach.png" data-name="Peach" data-mood="Warm-up sets ready · Let's roll" style="--sw:#FFB199" aria-label="Peach Kettle"></button>
+              <button type="button" class="mascot-swatch" data-img="assets/mascot_army.png" data-name="Sage Army" data-mood="Consistent grinder · 12w streak" style="--sw:#7E9C6E" aria-label="Sage Kettle"></button>
+              <button type="button" class="mascot-swatch" data-img="assets/mascot_iron.png" data-name="Cast Iron" data-mood="Old-school heavy metal · PR mode" style="--sw:#7A8490" aria-label="Iron Kettle"></button>
+            </div>
+          </div>
+
+          <div class="mascot-stage-box">
+            <div class="mascot-orb-ring">
+              <img src="assets/mascot_babypink.png" alt="Selected Kettle mascot" id="showcase-mascot-img" class="showcase-mascot-img" />
+            </div>
+            <div class="mascot-stage-caption">
+              <strong id="showcase-mascot-name">Baby Pink</strong>
+              <span id="showcase-mascot-mood">Gym o'clock? · 2 left this week</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ★ COMMUNITY FEATURE BOARD & PUBLIC ROADMAP (Chris Raroque Step 2 Core) -->
+    <section class="section board-section" id="feature-board">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">PUBLIC ROADMAP &amp; FEATURE BOARD</span>
+          <h2 class="section-title">Tell me what to build next.</h2>
+          <p class="section-sub">
+            The best features in LFT came straight from lifters asking for them. Upvote existing requests with one tap — no signup wall — or post your own idea below.
+          </p>
+        </div>
+
+        <!-- Live Roadmap Metrics Bar -->
+        <div class="board-stats-bar" aria-label="Feature board statistics">
+          <div class="glass-card board-stat">
+            <span class="board-stat-val" id="stat-total-ideas">0</span>
+            <span class="board-stat-lbl">Feature Ideas</span>
+          </div>
+          <div class="glass-card board-stat">
+            <span class="board-stat-val" id="stat-total-votes">0</span>
+            <span class="board-stat-lbl">Community Upvotes</span>
+          </div>
+          <div class="glass-card board-stat">
+            <span class="board-stat-val" id="stat-in-progress">0</span>
+            <span class="board-stat-lbl">Building Now</span>
+          </div>
+          <div class="glass-card board-stat">
+            <span class="board-stat-val" id="stat-shipped">0</span>
+            <span class="board-stat-lbl">Already Shipped ✓</span>
+          </div>
+        </div>
+
+        <div class="board-layout">
+          <!-- Left Column: Submit New Feature Request -->
+          <aside class="board-composer-col">
+            <div class="glass-card composer-card">
+              <div class="composer-header">
+                <div class="composer-icon">+</div>
+                <div>
+                  <h3>Request a Feature</h3>
+                  <p>Missing a movement, chart, or shortcut? Drop it here.</p>
+                </div>
+              </div>
+
+              <form id="feature-form" class="feature-form" novalidate>
+                <div class="field-group">
+                  <label for="feat-title">Short, clear title <span class="req">*</span></label>
+                  <input
+                    type="text"
+                    id="feat-title"
+                    maxlength="90"
+                    placeholder="e.g. Wear OS &amp; Apple Watch rest timer"
+                    required
+                  />
+                  <!-- Live duplicate suggestion box -->
+                  <div class="similar-box" id="similar-box" hidden>
+                    <div class="similar-head">Similar request already on the board — upvote it?</div>
+                    <div id="similar-list"></div>
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label>Category</label>
+                  <div class="cat-chip-picker" id="composer-cats" role="radiogroup" aria-label="Feature category">
+                    <button type="button" class="cat-pick active" data-cat="Workout Flow">Workout Flow</button>
+                    <button type="button" class="cat-pick" data-cat="Widgets & Kettle">Widgets &amp; Kettle</button>
+                    <button type="button" class="cat-pick" data-cat="Analytics & PRs">Analytics &amp; PRs</button>
+                    <button type="button" class="cat-pick" data-cat="Nutrition & Body">Nutrition &amp; Body</button>
+                    <button type="button" class="cat-pick" data-cat="Platforms & Sync">Platforms &amp; Sync</button>
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label for="feat-desc">Why would this make training better? <span class="req">*</span></label>
+                  <textarea
+                    id="feat-desc"
+                    rows="3"
+                    maxlength="420"
+                    placeholder="Describe how it should feel mid-workout..."
+                    required
+                  ></textarea>
+                  <div class="char-counter"><span id="feat-char-count">0</span>/420</div>
+                </div>
+
+                <div class="field-group">
+                  <label for="feat-author">Your name or lifter tag <span class="opt">(optional)</span></label>
+                  <input
+                    type="text"
+                    id="feat-author"
+                    maxlength="32"
+                    placeholder="e.g. Aleksi · Upper/Lower"
+                  />
+                </div>
+
+                <button type="submit" class="btn-primary composer-submit">
+                  <span>Post &amp; Upvote Idea</span>
+                </button>
+                <p class="composer-Status" id="composer-status" role="status" aria-live="polite" hidden></p>
+              </form>
+            </div>
+          </aside>
+
+          <!-- Right Column: Filterable, Sortable Upvote Feed -->
+          <div class="board-feed-col">
+            <div class="glass-card board-toolbar">
+              <div class="status-tabs" id="status-tabs" role="tablist" aria-label="Filter by roadmap status">
+                <button type="button" class="status-tab active" data-status="all">All</button>
+                <button type="button" class="status-tab" data-status="in-progress">In Progress</button>
+                <button type="button" class="status-tab" data-status="planned">Planned</button>
+                <button type="button" class="status-tab" data-status="review">Under Review</button>
+                <button type="button" class="status-tab" data-status="shipped">Shipped ✓</button>
+              </div>
+
+              <div class="toolbar-controls">
+                <div class="board-search-wrap">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input type="search" id="board-search" placeholder="Search requests..." aria-label="Search feature requests" />
+                </div>
+
+                <select id="board-cat-filter" class="board-select" aria-label="Filter by category">
+                  <option value="all">All categories</option>
+                  <option value="Workout Flow">Workout Flow</option>
+                  <option value="Widgets & Kettle">Widgets &amp; Kettle</option>
+                  <option value="Analytics & PRs">Analytics &amp; PRs</option>
+                  <option value="Nutrition & Body">Nutrition &amp; Body</option>
+                  <option value="Platforms & Sync">Platforms &amp; Sync</option>
+                </select>
+
+                <select id="board-sort" class="board-select" aria-label="Sort requests">
+                  <option value="votes">Top Voted</option>
+                  <option value="newest">Newest</option>
+                  <option value="comments">Most Discussed</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Rendered Feature Request Cards -->
+            <div class="feature-list" id="feature-list" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FOUNDER STORY — "WHY THIS EXISTS" (Chris Raroque indie maker trust section) -->
+    <section class="section" id="story">
+      <div class="container">
+        <div class="glass-card story-card">
+          <div class="story-badge-col">
+            <div class="founder-avatar">
+              <img src="assets/logo.png" alt="WLTR emblem" />
+            </div>
+            <div class="founder-meta">
+              <strong>Waltteri Hämäläinen</strong>
+              <span>Solo Maker · WLTR</span>
+              <span>Tampere, Finland 🇫🇮</span>
+            </div>
+          </div>
+
+          <div class="story-text-col">
+            <span class="section-kicker">WHY LFT EXISTS</span>
+            <h2>I wanted a gym log that got out of my way between heavy sets.</h2>
+            <p>
+              Every lifting app I tried fell into one of two traps: either it looked like a 2012 Excel sheet where logging a single drop-set took twelve tiny taps, or it tried to turn my Tuesday leg session into a social network with notifications shaming me for taking a recovery day.
+            </p>
+            <p>
+              So I built <strong>LFT (Less Friction Training)</strong> for myself first. Big, tactile liquid-glass cards you can swipe one-handed while catching your breath. Plate math that actually knows my gym’s Smith machine weighs 15 kg. Rest days treated as real training progress. And zero ads or health-data harvesting — ever.
+            </p>
+            <p>
+              Because LFT is built independently, there’s no corporate roadmap committee. When you upvote an idea on the <a href="#feature-board">Feature Board above</a> or email me directly at <a href="mailto:wltr.dev@gmail.com">wltr.dev@gmail.com</a>, I read every single word.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. HONEST PRICING (Matches LFT Free vs LFT Pro + Lifetime option) -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">SIMPLE, HONEST PRICING</span>
+          <h2 class="section-title">Free to lift forever. Pro when you want deep coaching.</h2>
+          <p class="section-sub">No ads on Free. No artificial set or workout caps. Upgrade monthly, yearly, or pay once for Lifetime.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Free Tier -->
+          <div class="glass-card price-card">
+            <div class="price-tier">LFT FREE</div>
+            <div class="price-amount">0 € <span class="price-period">/ forever</span></div>
+            <p class="price-blurb">Everything you need for fast, zero-friction workouts at the gym.</p>
+
+            <ul class="price-list">
+              <li>✓ Unlimited workout logging, sets &amp; supersets</li>
+              <li>✓ Vertical Focus mode &amp; pinch-to-Overview</li>
+              <li>✓ Rep-aware rest timer &amp; lock-screen countdown</li>
+              <li>✓ 350+ exercises, custom exercises &amp; 12 splits</li>
+              <li>✓ Kettle 2×2 &amp; 4×2 home screen widgets</li>
+              <li>✓ Lossless Hevy, Strong &amp; LFT CSV import/export</li>
+              <li>✓ Midnight, Noir &amp; Blush Liquid Glass themes</li>
+              <li>✓ Last 30 days of workout history &amp; 3 progress photos</li>
+            </ul>
+
+            <a href="https://play.google.com/store/apps/details?id=com.liquidlift.app" target="_blank" rel="noopener" class="btn-glass price-cta">
+              Start Free on Google Play
+            </a>
+          </div>
+
+          <!-- LFT Pro Tier -->
+          <div class="glass-card price-card price-card-pro">
+            <div class="pro-ribbon">MOST POPULAR · SAVE 50% YEARLY</div>
+            <div class="price-tier pro-gold">LFT PRO ✦</div>
+            <div class="price-amount">2,50 € <span class="price-period">/ mo</span></div>
+            <p class="price-sub-options">29,99 € billed yearly · 4,99 €/mo flexible · or <strong>59,99 € Lifetime once</strong></p>
+
+            <ul class="price-list">
+              <li>✦ <strong>Unlimited</strong> all-time workout &amp; PR timeline</li>
+              <li>✦ <strong>LFT Rewind</strong> monthly story recap &amp; share poster</li>
+              <li>✦ 3-month, 1-year &amp; all-time e1RM strength curves</li>
+              <li>✦ Smart weekly split generator tailored to your goals</li>
+              <li>✦ Multiple gym profiles (home, main &amp; travel bars/cables)</li>
+              <li>✦ Unlimited cloud progress photos &amp; Before/After slider</li>
+              <li>✦ Full body composition &amp; circumference trends</li>
+              <li>✦ All 8 themes, 12 accent colours &amp; all 6 typefaces</li>
+            </ul>
+
+            <a href="https://play.google.com/store/apps/details?id=com.liquidlift.app" target="_blank" rel="noopener" class="btn-gold price-cta">
+              Unlock LFT Pro in App
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FAQ ACCORDION -->
+    <section class="section" id="faq">
+      <div class="container faq-container">
+        <div class="section-header">
+          <span class="section-kicker">FAQ</span>
+          <h2 class="section-title">Questions lifters actually ask.</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="glass-card faq-item" open>
+            <summary>Do I have to create an account to use LFT?</summary>
+            <p>Nope. Guest mode works out of the box and keeps 100% of your workouts, routines, and measurements locally on your phone. Sign in with Google only if and when you want encrypted cloud backup across devices.</p>
+          </details>
+
+          <details class="glass-card faq-item">
+            <summary>Can I bring my workout history from Hevy or Strong?</summary>
+            <p>Yes — in More Settings → Data &amp; Backup, tap <strong>Import CSV</strong>. LFT automatically recognizes Hevy, Strong, and LFT CSV exports, matches exercises cleanly, and preserves every set and PR. You can also export a complete UTF-8 CSV backup anytime.</p>
+          </details>
+
+          <details class="glass-card faq-item">
+            <summary>Do you sell my health data or use ad trackers?</summary>
+            <p>Never. LFT contains zero ads, zero advertising IDs, and never sells or shares personal or health data. Cloud storage runs in Google Firebase’s <code>europe-west2</code> (London, GDPR adequacy) region with explicit GDPR Art. 9 consent, and you can permanently delete your account and cloud data in two taps inside Settings.</p>
+          </details>
+
+          <details class="glass-card faq-item">
+            <summary>What happens to my streak when I take rest days?</summary>
+            <p>Streaks in LFT are <strong>weekly</strong> (for example 3 or 4 workouts per week), never daily punishment. Planned recovery days count toward your weekly structure — because muscles grow while you recover.</p>
+          </details>
+
+          <details class="glass-card faq-item">
+            <summary>How do I get a feature added to LFT?</summary>
+            <p>Post it or upvote it on the <a href="#feature-board">Feature Board</a> right on this page! Recent shipped features — like long-pressing any accent colour to match split cards and LFT Rewind — came directly from user requests.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA BANNER -->
+    <section class="section final-cta-section">
+      <div class="container">
+        <div class="glass-card final-cta-card">
+          <img src="assets/logo.png" alt="LFT emblem" class="final-logo" />
+          <h2>Ready for your cleanest session yet?</h2>
+          <p>Free download. Zero ads. Built for your next PR.</p>
+          <div class="hero-cta-row justify-center">
+            <a href="https://play.google.com/store/apps/details?id=com.liquidlift.app" target="_blank" rel="noopener" class="btn-primary btn-lg">
+              Download on Google Play
+            </a>
+            <a href="#feature-board" class="btn-glass btn-lg">
+              Open Feature Board
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand-link">
+          <img src="assets/logo.png" alt="LFT" class="brand-logo" />
+          <span class="brand-wordmark">LFT</span>
+        </div>
+        <p>LFT: Lift. Focus. Thrive. — Crafted independently in Tampere, Finland by Waltteri Hämäläinen (Hämäläinen STate &amp; Suunnittelu).</p>
+      </div>
+
+      <div class="footer-links">
+        <div>
+          <h4>Product</h4>
+          <a href="#how-it-works">How it works</a>
+          <a href="#features">Plate math &amp; Search</a>
+          <a href="#widgets">Kettle Widgets</a>
+          <a href="#feature-board">Feature Board</a>
+          <a href="#pricing">LFT Pro</a>
+        </div>
+        <div>
+          <h4>Community &amp; Legal</h4>
+          <a href="https://play.google.com/store/apps/details?id=com.liquidlift.app" target="_blank" rel="noopener">Google Play Store</a>
+          <a href="https://devwltr.github.io/LFTlinks" target="_blank" rel="noopener">Community Links</a>
+          <a href="https://sites.google.com/view/applft" target="_blank" rel="noopener">Privacy Policy &amp; Terms</a>
+          <a href="mailto:wltr.dev@gmail.com">wltr.dev@gmail.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 LFT · Made by WLTR</span>
+      <span>Zero ads · Health data never sold</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
