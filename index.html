@@ -1,937 +1,836 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="midnight">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>LFT · Lift more. Tap less.</title>
-<meta name="description" content="LFT is zero-friction gym tracking. One exercise, one card. Join the Discord and help shape what LFT becomes.">
-<meta name="theme-color" content="#0e0a0d">
-<meta name="color-scheme" content="dark light">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LFT — Less Friction Training · Liquid-Glass Gym Tracker</title>
+  <meta name="description" content="Log your set in two taps, pocket the phone, and lift. Zero ads, no streak guilt, smart progression, Kettle home screen widgets, and a community-driven Feature Board." />
+  <meta name="theme-color" content="#09090B" id="meta-theme-color" />
+  <meta property="og:title" content="LFT — Lift. Focus. Thrive." />
+  <meta property="og:description" content="The zero-friction, liquid-glass gym workout tracker. Shape our roadmap directly on the live Feature Board." />
+  <meta property="og:image" content="assets/icon.png" />
+  <link rel="icon" type="image/png" href="landing/assets/icon.png" />
 
-<!-- Sharing preview (Instagram, Discord, iMessage...) -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="LFT">
-<meta property="og:title" content="LFT · Lift more. Tap less.">
-<meta property="og:description" content="Zero-friction gym tracking. Join the Discord and help shape what LFT becomes.">
-<meta property="og:url" content="https://devwltr.github.io/LFTlinks/">
-<meta property="og:image" content="https://devwltr.github.io/LFTlinks/assets/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://devwltr.github.io/LFTlinks/assets/og.jpg">
+  <!-- Bundled typeface equivalents from LFT (Inter, Plus Jakarta Sans, Space Grotesk) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
 
-<!-- Icons + home screen (PWA) -->
-<link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
-<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="manifest" href="site.webmanifest">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="LFT">
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/logo.webp" type="image/webp">
-
-<script>
-/* Pick the theme before first paint so the page never flashes */
-(function () {
-  var d = document.documentElement, t = null;
-  d.classList.add('js');
-  try { t = localStorage.getItem('lft-theme'); } catch (e) {}
-  if (t !== 'midnight' && t !== 'blush' && t !== 'noir') {
-    t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'blush' : 'midnight';
-  }
-  d.setAttribute('data-theme', t);
-})();
-</script>
-
-<style>
-/* ==========================================================
-   THEMES: same three as in the app (Midnight, Blush, Noir)
-   ========================================================== */
-:root, [data-theme="midnight"] {
-  --bg: #0e0a0d;
-  --blob-a: rgba(126, 62, 92, .42);
-  --blob-b: rgba(66, 64, 140, .30);
-  --blob-c: rgba(248, 170, 200, .10);
-  --surface: rgba(255, 255, 255, .045);
-  --surface-strong: rgba(255, 255, 255, .07);
-  --hairline: rgba(255, 255, 255, .085);
-  --text: #f6f1f4;
-  --muted: #a69ca3;
-  --faint: #6f666c;
-  --accent: #f7a9c4;
-  --accent-ink: #f7a9c4;
-  --btn: #f7b2c9;
-  --btn-text: #2a1320;
-  --btn-2: rgba(255, 255, 255, .06);
-  --btn-2-text: #f6f1f4;
-  --stage: #121013;
-  --shadow: 0 30px 80px -30px rgba(0, 0, 0, .8);
-  --meta: #0e0a0d;
-  color-scheme: dark;
-}
-[data-theme="blush"] {
-  --bg: #fbf0f3;
-  --blob-a: rgba(247, 156, 192, .45);
-  --blob-b: rgba(186, 168, 245, .42);
-  --blob-c: rgba(255, 205, 180, .40);
-  --surface: rgba(255, 255, 255, .55);
-  --surface-strong: rgba(255, 255, 255, .78);
-  --hairline: rgba(60, 20, 40, .09);
-  --text: #1e1519;
-  --muted: #6e6168;
-  --faint: #9c8f96;
-  --accent: #f29bbb;
-  --accent-ink: #d1407a;
-  --btn: #f6a8c2;
-  --btn-text: #2a1320;
-  --btn-2: rgba(255, 255, 255, .7);
-  --btn-2-text: #1e1519;
-  --stage: #141114;
-  --shadow: 0 30px 70px -30px rgba(120, 40, 80, .35);
-  --meta: #fbf0f3;
-  color-scheme: light;
-}
-[data-theme="noir"] {
-  --bg: #000;
-  --blob-a: rgba(255, 255, 255, .07);
-  --blob-b: rgba(255, 255, 255, .04);
-  --blob-c: rgba(255, 255, 255, .03);
-  --surface: rgba(255, 255, 255, .04);
-  --surface-strong: rgba(255, 255, 255, .08);
-  --hairline: rgba(255, 255, 255, .1);
-  --text: #f5f5f5;
-  --muted: #9a9a9a;
-  --faint: #666;
-  --accent: #ffffff;
-  --accent-ink: #ffffff;
-  --btn: #ffffff;
-  --btn-text: #000;
-  --btn-2: rgba(255, 255, 255, .07);
-  --btn-2-text: #f5f5f5;
-  --stage: #0b0b0b;
-  --shadow: 0 30px 80px -30px rgba(0, 0, 0, .9);
-  --meta: #000;
-  color-scheme: dark;
-}
-
-/* ==========================================================
-   BASE
-   ========================================================== */
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
-body {
-  font-family: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  font-feature-settings: "cv11", "ss01";
-  background: var(--bg);
-  color: var(--text);
-  min-height: 100vh;
-  min-height: 100dvh;
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  transition: background-color .5s ease, color .5s ease;
-}
-img, video { display: block; max-width: 100%; }
-a, button { -webkit-tap-highlight-color: transparent; font: inherit; color: inherit; }
-button { cursor: pointer; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
-
-/* Ambient glow behind everything, like the video background */
-.ambient { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-.ambient i {
-  position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%;
-  transition: background .6s ease;
-  will-change: transform;
-}
-.ambient i:nth-child(1) { left: -25vmax; top: -30vmax; background: radial-gradient(closest-side, var(--blob-a), transparent); animation: drift1 26s ease-in-out infinite alternate; }
-.ambient i:nth-child(2) { right: -30vmax; top: 10vh; background: radial-gradient(closest-side, var(--blob-b), transparent); animation: drift2 32s ease-in-out infinite alternate; }
-.ambient i:nth-child(3) { left: 10vw; bottom: -45vmax; background: radial-gradient(closest-side, var(--blob-c), transparent); animation: drift1 38s ease-in-out infinite alternate-reverse; }
-@keyframes drift1 { to { transform: translate3d(8vmax, 6vmax, 0) scale(1.08); } }
-@keyframes drift2 { to { transform: translate3d(-10vmax, 8vmax, 0) scale(.94); } }
-.grain {
-  position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .05; mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-.wrap {
-  width: 100%; max-width: 1080px; margin: 0 auto;
-  padding-left: max(20px, env(safe-area-inset-left));
-  padding-right: max(20px, env(safe-area-inset-right));
-}
-.narrow { max-width: 600px; }
-
-.eyebrow {
-  font-size: .6875rem; font-weight: 600; letter-spacing: .22em; text-transform: uppercase;
-  color: var(--accent-ink);
-}
-.eyebrow.dim { color: var(--muted); }
-.accent { color: var(--accent-ink); }
-
-/* ==========================================================
-   TOP BAR
-   ========================================================== */
-.top {
-  position: sticky; top: 0; z-index: 20;
-  padding-top: max(12px, env(safe-area-inset-top));
-  padding-bottom: 12px;
-  transition: background-color .3s ease, box-shadow .3s ease;
-}
-.top.scrolled {
-  background: color-mix(in srgb, var(--bg) 72%, transparent);
-  -webkit-backdrop-filter: saturate(1.6) blur(18px);
-  backdrop-filter: saturate(1.6) blur(18px);
-  box-shadow: 0 1px 0 var(--hairline);
-}
-.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.mark { display: flex; align-items: center; height: 36px; text-decoration: none; opacity: 0; transform: translateY(-4px); transition: opacity .35s ease, transform .35s ease; }
-.top.scrolled .mark { opacity: 1; transform: none; }
-.mark img { height: 26px; width: auto; }
-
-.themes {
-  display: flex; gap: 2px; padding: 3px; border-radius: 999px;
-  background: var(--surface); box-shadow: inset 0 0 0 1px var(--hairline);
-  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-}
-.themes button {
-  display: flex; align-items: center; gap: 7px;
-  height: 32px; padding: 0 12px 0 9px; border: 0; border-radius: 999px;
-  background: transparent; color: var(--muted);
-  font-size: .75rem; font-weight: 600; letter-spacing: .02em;
-  transition: background-color .25s ease, color .25s ease;
-}
-.themes button:hover { color: var(--text); }
-.themes button[aria-pressed="true"] { background: var(--surface-strong); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,.12), inset 0 0 0 1px var(--hairline); }
-.themes .dot { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(127,127,127,.35); }
-.dot.midnight { background: linear-gradient(135deg, #3a2632, #1b1622); }
-.dot.blush { background: linear-gradient(135deg, #ffd1e0, #f29bbb); }
-.dot.noir { background: #000; box-shadow: inset 0 0 0 1px rgba(255,255,255,.4); }
-@media (max-width: 380px) { .themes button { padding: 0 9px; } .themes .name { display: none; } }
-
-/* ==========================================================
-   HERO
-   ========================================================== */
-.hero { text-align: center; padding-top: 28px; padding-bottom: 8px; }
-.logo {
-  position: relative; width: min(78vw, 420px); aspect-ratio: 800 / 318; margin: 0 auto;
-  animation: float 7s ease-in-out infinite;
-  filter: drop-shadow(0 18px 40px rgba(0, 0, 0, .45));
-}
-[data-theme="blush"] .logo { filter: drop-shadow(0 16px 30px rgba(120, 40, 80, .28)); }
-.logo img { width: 100%; height: 100%; }
-/* A soft light sweep across the chrome, masked to the logo shape */
-.logo::after {
-  content: ""; position: absolute; inset: 0;
-  background: linear-gradient(105deg, transparent 38%, rgba(255,255,255,.55) 50%, transparent 62%);
-  background-size: 250% 100%; background-position: 130% 0;
-  -webkit-mask: url(assets/logo.webp) center / contain no-repeat;
-  mask: url(assets/logo.webp) center / contain no-repeat;
-  mix-blend-mode: overlay;
-  animation: sheen 7s ease-in-out 1.2s infinite;
-}
-@keyframes float { 50% { transform: translateY(-6px); } }
-@keyframes sheen { 0% { background-position: 130% 0; } 35%, 100% { background-position: -30% 0; } }
-
-.hero .eyebrow { margin-top: 26px; }
-h1 {
-  margin: 14px auto 0; max-width: 14ch;
-  font-size: clamp(2.6rem, 9vw, 4.75rem); line-height: 1; font-weight: 700; letter-spacing: -.045em;
-  text-wrap: balance;
-}
-.lede {
-  margin: 18px auto 0; max-width: 34ch;
-  color: var(--muted); font-size: clamp(1.0625rem, 2.6vw, 1.25rem); line-height: 1.45; letter-spacing: -.01em;
-  text-wrap: balance;
-}
-
-.ctas { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 30px; }
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  min-height: 52px; padding: 0 22px; border: 0; border-radius: 999px;
-  font-size: 1rem; font-weight: 600; letter-spacing: -.01em; text-decoration: none; white-space: nowrap;
-  transition: transform .18s cubic-bezier(.2,.7,.2,1), box-shadow .25s ease, background-color .25s ease, opacity .2s ease;
-}
-.btn svg { width: 20px; height: 20px; flex-shrink: 0; fill: currentColor; }
-.btn:active { transform: scale(.97); }
-.btn.primary { background: var(--btn); color: var(--btn-text); box-shadow: 0 10px 30px -10px var(--accent); }
-.btn.primary:hover { box-shadow: 0 14px 36px -10px var(--accent); transform: translateY(-1px); }
-.btn.secondary {
-  background: var(--btn-2); color: var(--btn-2-text); box-shadow: inset 0 0 0 1px var(--hairline);
-  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-}
-.btn.secondary:hover { background: var(--surface-strong); }
-.btn .two { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.1; }
-.btn .two small { font-size: .6875rem; font-weight: 500; opacity: .7; letter-spacing: 0; }
-.btn[aria-disabled="true"] { cursor: default; }
-.btn[aria-disabled="true"]:active { transform: none; }
-.btn[aria-disabled="true"]:hover { background: var(--btn-2); }
-.hint { margin-top: 16px; color: var(--faint); font-size: .8125rem; }
-
-/* ==========================================================
-   VIDEO
-   ========================================================== */
-.film { padding-top: 56px; }
-.screen {
-  position: relative; max-width: 960px; margin: 0 auto;
-  aspect-ratio: 16 / 9; border-radius: clamp(16px, 2.6vw, 28px); overflow: hidden;
-  background: #0b090b;
-  box-shadow: 0 0 0 1px var(--hairline), var(--shadow), 0 0 120px -40px var(--accent);
-  isolation: isolate;
-}
-.screen video { width: 100%; height: 100%; object-fit: cover; }
-.screen::after { /* soft inner rim */
-  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,.06);
-}
-.vc {
-  position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
-  display: flex; align-items: center; justify-content: space-between; gap: 8px;
-  padding: clamp(10px, 2vw, 18px);
-  background: linear-gradient(to top, rgba(0,0,0,.45), transparent);
-  opacity: 1; transition: opacity .35s ease;
-}
-.screen.idle .vc { opacity: 0; }
-.vc .group { display: flex; gap: 8px; }
-.chip {
-  display: inline-flex; align-items: center; gap: 8px;
-  height: 36px; padding: 0 14px; border: 0; border-radius: 999px;
-  background: rgba(20, 16, 20, .55); color: #fff;
-  font-size: .8125rem; font-weight: 600; letter-spacing: -.005em;
-  -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4);
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,.14);
-  transition: background-color .2s ease, transform .15s ease;
-}
-.chip:hover { background: rgba(40, 32, 40, .7); }
-.chip:active { transform: scale(.96); }
-.chip.icon { width: 36px; padding: 0; justify-content: center; }
-.chip svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.progress { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; z-index: 3; background: rgba(255,255,255,.12); }
-.progress span { display: block; height: 100%; width: 100%; transform-origin: left; transform: scaleX(0); background: #f7a9c4; }
-.bigplay {
-  position: absolute; inset: 0; margin: auto; z-index: 2;
-  width: 76px; height: 76px; border-radius: 50%; border: 0;
-  display: none; place-items: center; color: #fff;
-  background: rgba(20,16,20,.5); box-shadow: inset 0 0 0 1px rgba(255,255,255,.2);
-  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
-}
-.bigplay svg { width: 28px; height: 28px; fill: currentColor; margin-left: 4px; }
-.screen.paused .bigplay { display: grid; }
-.film figcaption { margin-top: 14px; text-align: center; color: var(--faint); font-size: .8125rem; }
-
-/* ==========================================================
-   STATEMENT
-   ========================================================== */
-.statement { padding-top: clamp(88px, 14vw, 150px); padding-bottom: clamp(40px, 7vw, 70px); text-align: center; }
-.statement p {
-  font-size: clamp(2rem, 6.4vw, 3.75rem); line-height: 1.04; font-weight: 700; letter-spacing: -.045em;
-}
-.statement .soft { display: block; color: var(--muted); font-weight: 600; }
-.strike { position: relative; display: inline-block; transition: color .6s ease .6s; }
-.in .strike, html:not(.js) .strike { color: var(--faint); }
-.strike::after {
-  content: ""; position: absolute; left: -2%; right: -2%; top: 54%; height: .075em; border-radius: 1em;
-  background: var(--accent); transform: scaleX(0); transform-origin: left;
-  transition: transform .7s cubic-bezier(.7,0,.2,1) .45s;
-}
-.in .strike::after, html:not(.js) .strike::after { transform: scaleX(1); }
-
-/* ==========================================================
-   FEATURES (scenes from the video)
-   ========================================================== */
-.scenes { display: grid; gap: 18px; padding-bottom: 20px; }
-.scene {
-  display: grid; align-items: center; gap: 8px;
-  border-radius: 30px; overflow: hidden;
-  background: var(--surface); box-shadow: inset 0 0 0 1px var(--hairline);
-  -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
-}
-.scene .copy { padding: 34px 28px 6px; }
-.scene h2 { margin-top: 12px; font-size: clamp(2rem, 5.6vw, 3.25rem); line-height: 1.02; font-weight: 700; letter-spacing: -.045em; }
-.scene p { margin-top: 14px; max-width: 32ch; color: var(--muted); font-size: 1.0625rem; line-height: 1.5; }
-.stage { position: relative; min-height: 340px; display: grid; place-items: end center; overflow: hidden; }
-.stage::before { /* soft glow behind the phone */
-  content: ""; position: absolute; left: 50%; top: 48%; width: 80%; aspect-ratio: 1; transform: translate(-50%, -50%);
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 22%, transparent), transparent);
-  pointer-events: none;
-}
-.stage img {
-  position: relative; width: min(62%, 290px); height: auto; margin: 30px 0 -40px;
-  transform: translateY(36px); transition: transform 1.2s cubic-bezier(.2,.7,.2,1);
-}
-.in .stage img, html:not(.js) .stage img { transform: none; }
-
-.scene.themes-scene { background: linear-gradient(135deg, #fdc0d8 0%, #fde6ec 45%, #fbeae6 70%, #e9def9 100%); color: #1e1519; box-shadow: inset 0 0 0 1px rgba(60,20,40,.08); }
-.themes-scene .eyebrow { color: #d1407a; }
-.themes-scene p { color: #6e6168; }
-.themes-scene .stage { min-height: 0; place-items: center; padding: 8px 8px 24px; }
-.themes-scene .stage::before { display: none; }
-.themes-scene .stage img { width: min(100%, 560px); margin: 0 auto; }
-.swatches { display: flex; gap: 18px; margin-top: 22px; font-size: .6875rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; }
-.swatches span { display: flex; align-items: center; gap: 7px; color: #3a2a32; }
-.swatches span.on { color: #d1407a; }
-.swatches i { width: 10px; height: 10px; border-radius: 50%; }
-
-.also { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding-top: 6px; }
-.also span {
-  display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 16px; border-radius: 999px;
-  background: var(--surface); box-shadow: inset 0 0 0 1px var(--hairline); color: var(--muted);
-  font-size: .875rem; font-weight: 500;
-}
-.also svg { width: 16px; height: 16px; fill: none; stroke: var(--accent-ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-
-@media (min-width: 820px) {
-  .scene { grid-template-columns: 1.05fr 1fr; min-height: 440px; gap: 0; }
-  .scene .copy { padding: 56px 20px 56px 56px; }
-  .scene.flip { grid-template-columns: 1fr 1.05fr; }
-  .scene.flip .copy { order: 2; padding: 56px 56px 56px 20px; }
-  .stage { min-height: 460px; }
-  .stage img { width: min(56%, 290px); }
-  .themes-scene { grid-template-columns: .9fr 1.1fr; }
-  .themes-scene .stage { padding: 32px 32px 32px 0; }
-  .themes-scene .stage img { width: 100%; }
-}
-
-/* ==========================================================
-   LINKS + FAQ
-   ========================================================== */
-.section { padding-top: clamp(80px, 12vw, 120px); }
-.section-head { text-align: center; margin-bottom: 22px; }
-.section-head h2 { margin-top: 10px; font-size: clamp(1.75rem, 5vw, 2.5rem); line-height: 1.05; font-weight: 700; letter-spacing: -.04em; }
-
-.list {
-  list-style: none; border-radius: 22px; overflow: hidden;
-  background: var(--surface); box-shadow: inset 0 0 0 1px var(--hairline);
-  -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px);
-}
-.list li { position: relative; }
-.list li + li::before { content: ""; position: absolute; top: 0; left: 70px; right: 0; height: 1px; background: var(--hairline); }
-.row {
-  display: flex; align-items: center; gap: 16px;
-  min-height: 68px; padding: 12px 18px;
-  text-decoration: none; font-size: 1.0625rem; font-weight: 500; letter-spacing: -.015em;
-  transition: background-color .18s ease;
-}
-.row:hover { background: var(--surface-strong); }
-.row .tile {
-  width: 38px; height: 38px; border-radius: 11px; flex-shrink: 0;
-  display: grid; place-items: center; color: #fff;
-  box-shadow: inset 0 0 0 1px rgba(255,255,255,.14), 0 4px 12px -4px rgba(0,0,0,.35);
-}
-.row .tile svg { width: 21px; height: 21px; }
-.row .label { flex: 1; display: flex; flex-direction: column; gap: 1px; }
-.row .label small { color: var(--muted); font-size: .8125rem; font-weight: 400; letter-spacing: 0; }
-.chev { width: 18px; height: 18px; fill: none; stroke: var(--faint); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s ease; flex-shrink: 0; }
-.row:hover .chev { transform: translateX(3px); }
-
-.faq { border-radius: 22px; overflow: hidden; background: var(--surface); box-shadow: inset 0 0 0 1px var(--hairline); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
-.faq details + details { border-top: 1px solid var(--hairline); }
-.faq summary {
-  list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 14px;
-  min-height: 60px; padding: 14px 20px; font-size: 1.0625rem; font-weight: 500; letter-spacing: -.015em;
-}
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary .chev { transition: transform .25s ease; }
-.faq details[open] summary .chev { transform: rotate(90deg); }
-.faq details p { padding: 0 20px 18px; color: var(--muted); font-size: .96875rem; line-height: 1.55; }
-
-/* ==========================================================
-   END CARD (like the last frame of the video)
-   ========================================================== */
-.end { padding-top: clamp(90px, 14vw, 140px); text-align: center; }
-.end .logo { width: min(58vw, 280px); animation: none; filter: none; }
-.end .logo::after { display: none; }
-.end h2 { margin-top: 26px; font-size: clamp(2rem, 6vw, 3rem); line-height: 1; font-weight: 700; letter-spacing: -.045em; }
-.end .sub { margin-top: 10px; color: var(--muted); font-size: 1rem; }
-.end .ctas { margin-top: 24px; }
-
-.share {
-  margin-top: 28px; min-height: 44px; padding: 0 18px;
-  display: inline-flex; align-items: center; gap: 8px;
-  background: transparent; border: 0; border-radius: 999px;
-  color: var(--accent-ink); font-size: .9375rem; font-weight: 600; letter-spacing: -.01em;
-  transition: background-color .2s ease, transform .15s ease;
-}
-.share:hover { background: var(--surface); }
-.share:active { transform: scale(.97); }
-.share svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-
-footer { padding-top: 36px; padding-bottom: max(32px, env(safe-area-inset-bottom)); text-align: center; color: var(--faint); font-size: .8125rem; line-height: 1.6; }
-
-.toast {
-  position: fixed; left: 50%; bottom: max(28px, env(safe-area-inset-bottom)); z-index: 50;
-  transform: translate(-50%, 12px);
-  background: var(--text); color: var(--bg);
-  padding: 12px 20px; border-radius: 999px;
-  font-size: .9375rem; font-weight: 600;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, .3);
-  opacity: 0; pointer-events: none;
-  transition: opacity .25s ease, transform .25s ease;
-}
-.toast.show { opacity: 1; transform: translate(-50%, 0); }
-
-/* ==========================================================
-   REVEAL ON SCROLL
-   ========================================================== */
-.js .reveal { opacity: 0; transform: translateY(22px); transition: opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1); }
-.js .reveal.in { opacity: 1; transform: none; }
-.js .hero > * { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
-.js .hero > :nth-child(2) { animation-delay: .08s; }
-.js .hero > :nth-child(3) { animation-delay: .14s; }
-.js .hero > :nth-child(4) { animation-delay: .2s; }
-.js .hero > :nth-child(5) { animation-delay: .26s; }
-.js .hero > :nth-child(6) { animation-delay: .32s; }
-@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
-  .js .reveal { opacity: 1; transform: none; }
-  .stage img { transform: none; }
-}
-</style>
+  <link rel="stylesheet" href="landing/styles.css" />
 </head>
 <body>
-
-<div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
-<div class="grain" aria-hidden="true"></div>
-
-<header class="top" id="top">
-  <div class="wrap">
-    <a class="mark" href="#" aria-label="LFT, back to top"><img src="assets/logo.webp" alt="" width="66" height="26"></a>
-    <div class="themes" role="group" aria-label="Theme">
-      <button type="button" data-set-theme="midnight" aria-pressed="false"><i class="dot midnight"></i><span class="name">Midnight</span></button>
-      <button type="button" data-set-theme="blush" aria-pressed="false"><i class="dot blush"></i><span class="name">Blush</span></button>
-      <button type="button" data-set-theme="noir" aria-pressed="false"><i class="dot noir"></i><span class="name">Noir</span></button>
-    </div>
+  <!-- LFT Ambient Liquid Glass Background Orbs -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+    <div class="ambient-orb orb-4"></div>
+    <div class="ambient-noise"></div>
   </div>
-</header>
 
-<main>
-  <!-- HERO -->
-  <section class="hero wrap">
-    <div class="logo">
-      <picture>
-        <source srcset="assets/logo.webp" type="image/webp">
-        <img src="assets/logo.png" alt="LFT" width="800" height="318" fetchpriority="high">
-      </picture>
-    </div>
-    <p class="eyebrow">Introducing LFT</p>
-    <h1>Lift more. <span class="accent">Tap less.</span></h1>
-    <p class="lede" id="lede"></p>
-    <div class="ctas" id="heroCtas"></div>
-    <p class="hint" id="heroHint"></p>
-  </section>
+  <!-- Sticky Liquid Glass Navigation -->
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="#top" class="brand-link" aria-label="LFT Home">
+        <img src="landing/assets/logo.png" alt="LFT barbell logo" class="brand-logo" />
+        <span class="brand-wordmark">LFT</span>
+        <span class="brand-tag">Less Friction</span>
+      </a>
 
-  <!-- VIDEO -->
-  <section class="film wrap reveal" aria-label="LFT trailer">
-    <div class="screen paused" id="screen">
-      <video id="trailer" muted loop playsinline preload="none" poster="assets/trailer-poster.webp" aria-label="LFT trailer video"></video>
-      <button class="bigplay" id="bigPlay" type="button" aria-label="Play video">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>
-      </button>
-      <div class="vc">
-        <div class="group">
-          <button class="chip icon" id="playBtn" type="button" aria-label="Pause">
-            <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
-            <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><path d="M7 5l12 7-12 7z" fill="currentColor"/></svg>
+      <nav class="main-nav" aria-label="Primary">
+        <a href="#how-it-works">How it works</a>
+        <a href="#features">Features</a>
+        <a href="#widgets">Kettle &amp; Widgets</a>
+        <a href="#feature-board" class="nav-board-link">
+          Feature Board
+          <span class="nav-pill-count" id="nav-board-count">11</span>
+        </a>
+        <a href="#pricing">Pricing</a>
+        <a href="#story">Story</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="theme-dropdown-wrap">
+          <button type="button" class="glass-chip theme-trigger" id="theme-trigger" aria-expanded="false" aria-controls="theme-popover">
+            <span class="swatch-dot" id="active-accent-dot"></span>
+            <span id="active-theme-label">Midnight</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </button>
-          <button class="chip" id="soundBtn" type="button" aria-pressed="false">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path class="wave" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" style="display:none"/><path class="mute" d="M16 9l6 6M22 9l-6 6"/></svg>
-            <span>Sound off</span>
-          </button>
-        </div>
-        <button class="chip icon" id="fsBtn" type="button" aria-label="Full screen">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
-        </button>
-      </div>
-      <div class="progress" aria-hidden="true"><span id="bar"></span></div>
-    </div>
-  </section>
 
-  <!-- STATEMENT -->
-  <section class="statement wrap reveal">
-    <p><span class="soft">Gym apps have</span> too many <span class="strike">buttons</span>.</p>
-  </section>
-
-  <!-- FEATURES -->
-  <section class="wrap" aria-label="Features">
-    <div class="scenes">
-      <article class="scene reveal">
-        <div class="copy">
-          <p class="eyebrow">01 — Focus mode</p>
-          <h2>One exercise.<br><span class="accent">One card.</span></h2>
-          <p>Swipe up for the next lift. Weight, reps and last time’s numbers stay right in front of you.</p>
-        </div>
-        <div class="stage dark"><img src="assets/focus.webp" alt="LFT focus mode: a deadlift card showing 100 kg for 5 reps" width="559" height="1032" loading="lazy"></div>
-      </article>
-
-      <article class="scene flip reveal">
-        <div class="copy">
-          <p class="eyebrow">02 — Plate calculator</p>
-          <h2>Tap.<br><span class="accent">Loaded.</span></h2>
-          <p>Plates go on both sides. The math is already done.</p>
-        </div>
-        <div class="stage dark"><img src="assets/plates.webp" alt="LFT plate calculator showing 85 kg loaded on a barbell" width="559" height="1032" loading="lazy"></div>
-      </article>
-
-      <article class="scene themes-scene reveal">
-        <div class="copy">
-          <p class="eyebrow">03 — Themes</p>
-          <h2>Three themes.</h2>
-          <p>Baby pink included. Try them on this page, top right.</p>
-          <div class="swatches" aria-hidden="true">
-            <span><i style="background:#1d1820"></i>Midnight</span>
-            <span class="on"><i style="background:#f29bbb"></i>Blush</span>
-            <span><i style="background:#000"></i>Noir</span>
+          <!-- Live App Appearance Switcher (Matches LFT Settings -> Appearance) -->
+          <div class="glass-card theme-popover" id="theme-popover" role="dialog" aria-label="Try LFT themes and accents" hidden>
+            <div class="popover-section">
+              <div class="popover-label-row">
+                <span class="settings-label">THEME</span>
+                <span class="popover-hint">Live preview</span>
+              </div>
+              <div class="theme-mini-grid" id="theme-grid"></div>
+            </div>
+            <div class="popover-section">
+              <div class="popover-label-row">
+                <span class="settings-label">ACCENT</span>
+                <span class="popover-hint" id="popover-split-hint">Long-press: splits match</span>
+              </div>
+              <div class="accent-mini-grid" id="accent-grid"></div>
+            </div>
           </div>
         </div>
-        <div class="stage"><img src="assets/themes.webp" alt="The same workout screen in the Midnight, Blush and Noir themes" width="943" height="692" loading="lazy"></div>
-      </article>
 
-      <div class="also reveal" id="also"></div>
+        <a href="https://play.google.com/store/apps/details?id=com.liquidlift.app" target="_blank" rel="noopener" class="btn-primary btn-sm">
+          Get LFT
+        </a>
+      </div>
     </div>
-  </section>
+  </header>
 
-  <!-- LINKS -->
-  <section class="section wrap narrow" aria-labelledby="links-title">
-    <div class="section-head reveal">
-      <p class="eyebrow dim">Follow along</p>
-      <h2 id="links-title">Find LFT everywhere.</h2>
+  <main id="top">
+    <!-- 1. HERO SECTION -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-pill">
+            <span class="pulse-dot"></span>
+            <span>Live on Google Play</span>
+            <span class="eyebrow-sep">·</span>
+            <a href="#waitlist-box" class="eyebrow-link">iOS beta waitlist open →</a>
+          </div>
+
+          <h1 class="hero-title">
+            Log your set in two taps.
+            <span class="hero-accent-line">Pocket the phone. Lift.</span>
+          </h1>
+
+          <p class="hero-sub">
+            Most workout apps feel like spreadsheet homework or noisy social feeds full of streak shame.
+            <strong>LFT</strong> gives you liquid-glass Focus cards, exact plate math for <em>your</em> gym,
+            smart progressive overload, and a tiny kettlebell buddy cheering you on.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="https://play.google.com/store/apps/details?id=com.liquidlift.app" target="_blank" rel="noopener" class="btn-primary btn-lg">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M3.61 1.814L13.793 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.33V3.144c0-.517.224-.998.61-1.33zm10.89 10.893l2.78 2.78-11.27 6.42 8.49-9.2zm3.67-1.995l2.58 1.47c.83.474.83 1.662 0 2.136l-2.58 1.47-2.97-2.97 2.97-2.106zM6.01 2.093l11.27 6.42-2.78 2.78-8.49-9.2z"/>
+              </svg>
+              <span>Download on Google Play</span>
+            </a>
+            <a href="#feature-board" class="btn-glass btn-lg">
+              <span>Vote on Next Features</span>
+              <span class="inline-badge" id="hero-vote-badge">Live Board</span>
+            </a>
+          </div>
+
+          <!-- Chris Raroque Step 0 / Step 3: Waitlist & Release Drop Capture -->
+          <div class="glass-card waitlist-card" id="waitlist-box">
+            <div class="waitlist-head">
+              <span class="waitlist-badge">iOS &amp; MAJOR DROPS</span>
+              <span class="waitlist-sub">Get early TestFlight access + monthly builder notes from Waltteri.</span>
+            </div>
+            <form id="waitlist-form" class="waitlist-form" novalidate>
+              <input
+                type="email"
+                id="waitlist-email"
+                placeholder="you@domain.com"
+                autocomplete="email"
+                required
+                aria-label="Email for iOS waitlist and release updates"
+              />
+              <button type="submit" class="btn-primary btn-sm">Join Waitlist</button>
+            </form>
+            <p class="waitlist-feedback" id="waitlist-feedback" hidden></p>
+          </div>
+
+          <!-- Zero-fluff trust strip -->
+          <div class="trust-strip" aria-label="Core promises">
+            <div class="trust-item">
+              <span class="trust-num">0</span>
+              <span class="trust-label">Ads or data brokers</span>
+            </div>
+            <div class="trust-divider"></div>
+            <div class="trust-item">
+              <span class="trust-num">350+</span>
+              <span class="trust-label">Lifts &amp; fuzzy aliases</span>
+            </div>
+            <div class="trust-divider"></div>
+            <div class="trust-item">
+              <span class="trust-num">10s</span>
+              <span class="trust-label">Hevy &amp; Strong CSV import</span>
+            </div>
+            <div class="trust-divider"></div>
+            <div class="trust-item">
+              <span class="trust-num">100%</span>
+              <span class="trust-label">Offline &amp; Guest ready</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Live LFT Phone Simulator -->
+        <div class="hero-stage">
+          <div class="phone-glow" aria-hidden="true"></div>
+          <div class="phone-frame" id="hero-phone" aria-label="Interactive LFT App Preview">
+            <div class="phone-notch" aria-hidden="true">
+              <span class="phone-speaker"></span>
+              <span class="phone-camera"></span>
+            </div>
+
+            <div class="phone-screen">
+              <!-- Phone status & mode switcher -->
+              <div class="phone-topbar">
+                <span class="phone-clock">18:42</span>
+                <div class="phone-segmented" role="tablist" aria-label="Preview screens">
+                  <button type="button" class="seg-btn active" data-screen="focus" role="tab" aria-selected="true">Focus</button>
+                  <button type="button" class="seg-btn" data-screen="splits" role="tab" aria-selected="false">Splits</button>
+                  <button type="button" class="seg-btn" data-screen="widget" role="tab" aria-selected="false">Widgets</button>
+                </div>
+                <span class="phone-rest-pill" id="phone-rest-pill" title="Rest timer">90s</span>
+              </div>
+
+              <!-- Screen 1: Interactive Focus Workout Card -->
+              <div class="phone-pane active" id="pane-focus">
+                <div class="phone-workout-header">
+                  <div>
+                    <div class="phone-kicker">PUSH DAY · FOCUS</div>
+                    <div class="phone-workout-title">Bench Press</div>
+                  </div>
+                  <div class="phone-vol-pill">
+                    <span id="sim-vol">1,440</span> kg
+                  </div>
+                </div>
+
+                <div class="sim-glass-card">
+                  <div class="sim-set-meta">
+                    <span id="sim-set-label">Set 3 of 4</span>
+                    <span class="sim-prev-hint">Last time: 80 kg × 6</span>
+                  </div>
+
+                  <div class="sim-controls-grid">
+                    <div class="sim-metric-box">
+                      <span class="sim-metric-caption">WEIGHT (KG)</span>
+                      <div class="sim-stepper">
+                        <button type="button" class="sim-step-btn" id="sim-w-minus" aria-label="Decrease weight">−</button>
+                        <span class="sim-big-num" id="sim-weight">82.5</span>
+                        <button type="button" class="sim-step-btn" id="sim-w-plus" aria-label="Increase weight">+</button>
+                      </div>
+                      <span class="sim-plate-readout" id="sim-plates">Per side: 25 + 5 + 1.25</span>
+                    </div>
+
+                    <div class="sim-metric-box">
+                      <span class="sim-metric-caption">REPS</span>
+                      <div class="sim-stepper">
+                        <button type="button" class="sim-step-btn" id="sim-r-minus" aria-label="Decrease reps">−</button>
+                        <span class="sim-big-num" id="sim-reps">6</span>
+                        <button type="button" class="sim-step-btn" id="sim-r-plus" aria-label="Increase reps">+</button>
+                      </div>
+                      <span class="sim-plate-readout" id="sim-e1rm">Est. 1RM · 99 kg</span>
+                    </div>
+                  </div>
+
+                  <button type="button" class="btn-primary sim-log-btn" id="sim-log-btn">
+                    <span>Log Set</span>
+                    <span class="sim-check">✓</span>
+                  </button>
+
+                  <div class="sim-logged-toast" id="sim-toast" aria-live="polite">
+                    Try tapping + to 85 kg and logging a PR!
+                  </div>
+                </div>
+
+                <!-- Completed sets pills -->
+                <div class="sim-history-pills" id="sim-set-pills">
+                  <span class="set-done-pill">1 · 80 kg × 6 ✓</span>
+                  <span class="set-done-pill">2 · 82.5 kg × 6 ✓</span>
+                </div>
+
+                <canvas id="pr-confetti-canvas" class="pr-confetti-canvas" width="340" height="440" aria-hidden="true"></canvas>
+              </div>
+
+              <!-- Screen 2: Splits & Long-Press Accent Matching -->
+              <div class="phone-pane" id="pane-splits" hidden>
+                <div class="phone-workout-header">
+                  <div>
+                    <div class="phone-kicker">12 BUILT-IN SPLITS</div>
+                    <div class="phone-workout-title">Ready to lift</div>
+                  </div>
+                  <button type="button" class="sim-match-toggle" id="sim-split-color-toggle">
+                    Match accent
+                  </button>
+                </div>
+
+                <div class="sim-splits-stack" id="sim-splits-stack">
+                  <div class="sim-split-card" data-default-color="#FF453A">
+                    <div class="split-tag">LAST USED · 5 LIFTS</div>
+                    <div class="split-name">Push Day</div>
+                    <div class="split-sub">Chest, Shoulders &amp; Triceps</div>
+                  </div>
+                  <div class="sim-split-card" data-default-color="#0A84FF">
+                    <div class="split-tag">NEXT IN ROTATION</div>
+                    <div class="split-name">Pull Day</div>
+                    <div class="split-sub">Back, Rear Delts &amp; Biceps</div>
+                  </div>
+                  <div class="sim-split-card" data-default-color="#BF5AF2">
+                    <div class="split-tag">LOWER BODY</div>
+                    <div class="split-name">Leg Day</div>
+                    <div class="split-sub">Quads, Hamstrings &amp; Calves</div>
+                  </div>
+                </div>
+                <p class="sim-pane-footnote">Pro tip: Long-press any accent swatch on this page to tint all splits!</p>
+              </div>
+
+              <!-- Screen 3: Home Screen Kettle Widgets -->
+              <div class="phone-pane" id="pane-widget" hidden>
+                <div class="phone-workout-header">
+                  <div>
+                    <div class="phone-kicker">HOME SCREEN BUDDY</div>
+                    <div class="phone-workout-title">2×2 &amp; 4×2 Widgets</div>
+                  </div>
+                </div>
+
+                <div class="sim-widget-4x2">
+                  <div class="w4-left">
+                    <div class="w4-streak">🔥 6w</div>
+                    <div class="w4-sub">week streak</div>
+                    <img src="landing/assets/mascot_babypink.png" alt="Kettle widget mascot" class="w4-mascot" id="phone-widget-mascot" />
+                    <div class="w4-dots">
+                      <span class="on"></span><span class="on"></span><span class="today"></span><span></span><span></span><span></span><span></span>
+                    </div>
+                  </div>
+                  <div class="w4-right">
+                    <div class="w4-top-count">2/3 THIS WEEK</div>
+                    <div class="w4-title">Gym o'clock?</div>
+                    <div class="w4-caption">1 workout left to lock week 6</div>
+                    <div class="w4-btn">▶ Start Workout</div>
+                  </div>
+                </div>
+
+                <div class="sim-widget-row-small">
+                  <div class="sim-widget-2x2">
+                    <div class="w2-top"><span>🔥 6w</span><span>3/3</span></div>
+                    <div class="w2-ring">
+                      <img src="landing/assets/mascot_cobalt_flex.png" alt="Flexing Kettle" />
+                    </div>
+                    <div class="w2-status">Absolute unit</div>
+                  </div>
+                  <div class="sim-widget-blurb">
+                    <strong>Zero streak guilt.</strong>
+                    <span>Hit your weekly target (e.g. 3×/week) on your own schedule. Rest days never break your streak.</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Interactive Walking Kettle Promenade at bottom of phone -->
+              <div class="phone-promenade" id="kettle-promenade" title="Tap Kettle to make him jump!">
+                <div class="kettle-speech" id="kettle-speech" hidden>Lift with me!</div>
+                <canvas id="kettle-canvas" width="310" height="72" aria-label="Interactive walking Kettle mascot — tap to jump"></canvas>
+                <div class="promenade-hint">Tap Kettle 👋</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick live theme pills under phone -->
+          <div class="phone-caption-bar">
+            <span class="caption-label">Try LFT skins live:</span>
+            <div class="quick-theme-pills" id="hero-quick-themes"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. HOW IT WORKS — 3 SIMPLE STEPS (Chris Raroque clarity framework) -->
+    <section class="section" id="how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">HOW IT WORKS</span>
+          <h2 class="section-title">Designed for sweaty thumbs, not desk chairs.</h2>
+          <p class="section-sub">Three effortless steps from walking through the gym door to watching your strength curve climb.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="glass-card step-card">
+            <div class="step-num">01</div>
+            <h3>Pick a split — or start empty</h3>
+            <p>
+              Swipe vertically through 12 built-in splits (PPL, Upper/Lower, Full Body, Dumbbell-only, Glutes &amp; Legs, or Outdoor/Treadmill Run) or tap <strong>Empty Workout</strong> and add lifts on the fly. Coming from Hevy or Strong? Import years of CSV logs in 10 seconds.
+            </p>
+            <div class="step-chip-row">
+              <span class="mini-pill">12 Built-in Splits</span>
+              <span class="mini-pill">Hevy &amp; Strong CSV</span>
+            </div>
+          </article>
+
+          <article class="glass-card step-card">
+            <div class="step-num">02</div>
+            <h3>Swipe lifts. Pinch for overview.</h3>
+            <p>
+              One big, distraction-free card per exercise. Swipe up for your next movement, two-finger pinch to reorder or chain <strong>Supersets</strong>, and let LFT calculate exact plates per side for your gym’s bar weight and cable ratio.
+            </p>
+            <div class="step-chip-row">
+              <span class="mini-pill">Vertical Focus Flow</span>
+              <span class="mini-pill">Lock-Screen Rest Timer</span>
+            </div>
+          </article>
+
+          <article class="glass-card step-card">
+            <div class="step-num">03</div>
+            <h3>Progress without streak shame</h3>
+            <p>
+              Hit all target reps? LFT nudges weight up next session. Took two weeks off for life or vacation? LFT suggests a smart ~10% deload instead of scolding you — and celebrates every new PR with confetti and shareable recaps.
+            </p>
+            <div class="step-chip-row">
+              <span class="mini-pill">Auto Overload &amp; Deload</span>
+              <span class="mini-pill">Monthly LFT Rewind</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE FEATURES & REAL SCREENSHOT SHOWCASE -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">SIMPLE ON TOP · SMART UNDERNEATH</span>
+          <h2 class="section-title">Every detail obsessed over. Zero bloat added.</h2>
+          <p class="section-sub">Play with the real tools built into LFT right here in your browser.</p>
+        </div>
+
+        <!-- Interactive Bento Row -->
+        <div class="bento-grid">
+          <!-- Bento 1: Interactive Symmetric Plate Calculator -->
+          <div class="glass-card bento-card bento-wide">
+            <div class="bento-top">
+              <div>
+                <span class="settings-label">EXACT PLATE MATH</span>
+                <h3>Calibrated to <em>your</em> gym’s bars &amp; machines</h3>
+                <p class="bento-desc">Switch between main gym, campus gym, or home garage. LFT remembers your 20 kg Olympic bar, 15 kg Smith carriage, 10 kg EZ-bar, and 0.5× dual-pulley cables.</p>
+              </div>
+            </div>
+
+            <div class="plate-calc-demo">
+              <div class="plate-controls">
+                <div class="bar-selector" role="group" aria-label="Barbell base weight">
+                  <button type="button" class="glass-chip active" data-bar="20">Olympic 20 kg</button>
+                  <button type="button" class="glass-chip" data-bar="15">Smith / 15 kg</button>
+                  <button type="button" class="glass-chip" data-bar="10">EZ-Bar 10 kg</button>
+                </div>
+                <div class="plate-weight-slider">
+                  <label for="plate-slider">Target lift: <strong id="plate-target-label">100 kg</strong></label>
+                  <input type="range" id="plate-slider" min="20" max="220" step="2.5" value="100" />
+                </div>
+              </div>
+
+              <div class="barbell-visualizer" aria-live="polite">
+                <div class="barbell-shaft-left"></div>
+                <div class="barbell-collar"></div>
+                <div class="barbell-plates" id="barbell-plates"></div>
+                <div class="barbell-sleeve-end"></div>
+              </div>
+              <div class="plate-summary" id="plate-summary">Each side: 25 kg + 15 kg</div>
+            </div>
+          </div>
+
+          <!-- Bento 2: Fuzzy Search Demo -->
+          <div class="glass-card bento-card">
+            <span class="settings-label">350+ EXERCISES &amp; ALIASES</span>
+            <h3>Finds lifts how lifters actually type</h3>
+            <p class="bento-desc">Abbreviations, typos, or Finnish &amp; English gym slang — ranked by what you lift most.</p>
+
+            <div class="fuzzy-demo">
+              <div class="fuzzy-input-wrap">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" id="fuzzy-input" value="rdl" placeholder="Try: bp, ohp, rdl, kyykky, lat..." aria-label="Try LFT exercise fuzzy search" />
+              </div>
+              <div class="fuzzy-chips">
+                <button type="button" class="fuzzy-try" data-q="bp">bp</button>
+                <button type="button" class="fuzzy-try" data-q="ohp">ohp</button>
+                <button type="button" class="fuzzy-try" data-q="db inc">db inc</button>
+                <button type="button" class="fuzzy-try" data-q="kyykky">kyykky</button>
+                <button type="button" class="fuzzy-try" data-q="penkki">penkki</button>
+              </div>
+              <ul class="fuzzy-results" id="fuzzy-results"></ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Real Store Screenshots Strip -->
+        <div class="shots-grid">
+          <figure class="glass-card shot-card">
+            <img src="landing/assets/shot_beginners.png" alt="LFT — The gym app for beginners: No shame, no streaks, just progress" loading="lazy" />
+          </figure>
+          <figure class="glass-card shot-card">
+            <img src="landing/assets/shot_pr_party.png" alt="Every PR gets a celebration in LFT" loading="lazy" />
+          </figure>
+          <figure class="glass-card shot-card">
+            <img src="landing/assets/shot_rest_days.png" alt="Rest days are progress too — weekly plan without streak guilt" loading="lazy" />
+          </figure>
+          <figure class="glass-card shot-card">
+            <img src="landing/assets/shot_your_gym.png" alt="Custom bar weights and cable ratios for every gym" loading="lazy" />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. KETTLE BUDDY & WIDGET STUDIO -->
+    <section class="section" id="widgets">
+      <div class="container">
+        <div class="glass-card mascot-showcase">
+          <div class="mascot-copy">
+            <span class="section-kicker">MEET KETTLE · YOUR HOME SCREEN BUDDY</span>
+            <h2>A tiny gym partner who hypes you up (and respects rest days).</h2>
+            <p>
+              Pin LFT’s native <strong>2×2</strong> or <strong>4×2</strong> widget to your home screen. Kettle reflects your weekly goal ring in real time — rocking sunglasses when your week is locked in, cheering after a session, or giving a gentle Sunday nudge before your weekly streak resets.
+            </p>
+
+            <div class="mascot-picker-label">PICK KETTLE'S COLOUR</div>
+            <div class="mascot-color-row" id="mascot-color-row">
+              <button type="button" class="mascot-swatch active" data-img="landing/assets/mascot_babypink.png" data-name="Baby Pink" data-mood="Gym o'clock? · 2 left this week" style="--sw:#FFB6C1" aria-label="Baby Pink Kettle"></button>
+              <button type="button" class="mascot-swatch" data-img="landing/assets/mascot_cobalt_flex.png" data-name="Cobalt Flex" data-mood="Absolute unit 🔥 · 4/4 this week. Streak safe." style="--sw:#5CA8FF" aria-label="Cobalt Flex Kettle"></button>
+              <button type="button" class="mascot-swatch" data-img="landing/assets/mascot_ember.png" data-name="Ember" data-mood="One more set! · Push Day ready" style="--sw:#FF6B3D" aria-label="Ember Kettle"></button>
+              <button type="button" class="mascot-swatch" data-img="landing/assets/mascot_lilac.png" data-name="Lilac" data-mood="Rest day zen · Recover and reset" style="--sw:#C3B1E1" aria-label="Lilac Kettle"></button>
+              <button type="button" class="mascot-swatch" data-img="landing/assets/mascot_peach.png" data-name="Peach" data-mood="Warm-up sets ready · Let's roll" style="--sw:#FFB199" aria-label="Peach Kettle"></button>
+              <button type="button" class="mascot-swatch" data-img="landing/assets/mascot_army.png" data-name="Sage Army" data-mood="Consistent grinder · 12w streak" style="--sw:#7E9C6E" aria-label="Sage Kettle"></button>
+              <button type="button" class="mascot-swatch" data-img="landing/assets/mascot_iron.png" data-name="Cast Iron" data-mood="Old-school heavy metal · PR mode" style="--sw:#7A8490" aria-label="Iron Kettle"></button>
+            </div>
+          </div>
+
+          <div class="mascot-stage-box">
+            <div class="mascot-orb-ring">
+              <img src="landing/assets/mascot_babypink.png" alt="Selected Kettle mascot" id="showcase-mascot-img" class="showcase-mascot-img" />
+            </div>
+            <div class="mascot-stage-caption">
+              <strong id="showcase-mascot-name">Baby Pink</strong>
+              <span id="showcase-mascot-mood">Gym o'clock? · 2 left this week</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. ★ COMMUNITY FEATURE BOARD & PUBLIC ROADMAP (Chris Raroque Step 2 Core) -->
+    <section class="section board-section" id="feature-board">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">PUBLIC ROADMAP &amp; FEATURE BOARD</span>
+          <h2 class="section-title">Tell me what to build next.</h2>
+          <p class="section-sub">
+            The best features in LFT came straight from lifters asking for them. Upvote existing requests with one tap — no signup wall — or post your own idea below.
+          </p>
+        </div>
+
+        <!-- Live Roadmap Metrics Bar -->
+        <div class="board-stats-bar" aria-label="Feature board statistics">
+          <div class="glass-card board-stat">
+            <span class="board-stat-val" id="stat-total-ideas">0</span>
+            <span class="board-stat-lbl">Feature Ideas</span>
+          </div>
+          <div class="glass-card board-stat">
+            <span class="board-stat-val" id="stat-total-votes">0</span>
+            <span class="board-stat-lbl">Community Upvotes</span>
+          </div>
+          <div class="glass-card board-stat">
+            <span class="board-stat-val" id="stat-in-progress">0</span>
+            <span class="board-stat-lbl">Building Now</span>
+          </div>
+          <div class="glass-card board-stat">
+            <span class="board-stat-val" id="stat-shipped">0</span>
+            <span class="board-stat-lbl">Already Shipped ✓</span>
+          </div>
+        </div>
+
+        <div class="board-layout">
+          <!-- Left Column: Submit New Feature Request -->
+          <aside class="board-composer-col">
+            <div class="glass-card composer-card">
+              <div class="composer-header">
+                <div class="composer-icon">+</div>
+                <div>
+                  <h3>Request a Feature</h3>
+                  <p>Missing a movement, chart, or shortcut? Drop it here.</p>
+                </div>
+              </div>
+
+              <form id="feature-form" class="feature-form" novalidate>
+                <div class="field-group">
+                  <label for="feat-title">Short, clear title <span class="req">*</span></label>
+                  <input
+                    type="text"
+                    id="feat-title"
+                    maxlength="90"
+                    placeholder="e.g. Wear OS &amp; Apple Watch rest timer"
+                    required
+                  />
+                  <!-- Live duplicate suggestion box -->
+                  <div class="similar-box" id="similar-box" hidden>
+                    <div class="similar-head">Similar request already on the board — upvote it?</div>
+                    <div id="similar-list"></div>
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label>Category</label>
+                  <div class="cat-chip-picker" id="composer-cats" role="radiogroup" aria-label="Feature category">
+                    <button type="button" class="cat-pick active" data-cat="Workout Flow">Workout Flow</button>
+                    <button type="button" class="cat-pick" data-cat="Widgets & Kettle">Widgets &amp; Kettle</button>
+                    <button type="button" class="cat-pick" data-cat="Analytics & PRs">Analytics &amp; PRs</button>
+                    <button type="button" class="cat-pick" data-cat="Nutrition & Body">Nutrition &amp; Body</button>
+                    <button type="button" class="cat-pick" data-cat="Platforms & Sync">Platforms &amp; Sync</button>
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label for="feat-desc">Why would this make training better? <span class="req">*</span></label>
+                  <textarea
+                    id="feat-desc"
+                    rows="3"
+                    maxlength="420"
+                    placeholder="Describe how it should feel mid-workout..."
+                    required
+                  ></textarea>
+                  <div class="char-counter"><span id="feat-char-count">0</span>/420</div>
+                </div>
+
+                <div class="field-group">
+                  <label for="feat-author">Your name or lifter tag <span class="opt">(optional)</span></label>
+                  <input
+                    type="text"
+                    id="feat-author"
+                    maxlength="32"
+                    placeholder="e.g. Aleksi · Upper/Lower"
+                  />
+                </div>
+
+                <button type="submit" class="btn-primary composer-submit">
+                  <span>Post &amp; Upvote Idea</span>
+                </button>
+                <p class="composer-Status" id="composer-status" role="status" aria-live="polite" hidden></p>
+              </form>
+            </div>
+          </aside>
+
+          <!-- Right Column: Filterable, Sortable Upvote Feed -->
+          <div class="board-feed-col">
+            <div class="glass-card board-toolbar">
+              <div class="status-tabs" id="status-tabs" role="tablist" aria-label="Filter by roadmap status">
+                <button type="button" class="status-tab active" data-status="all">All</button>
+                <button type="button" class="status-tab" data-status="in-progress">In Progress</button>
+                <button type="button" class="status-tab" data-status="planned">Planned</button>
+                <button type="button" class="status-tab" data-status="review">Under Review</button>
+                <button type="button" class="status-tab" data-status="shipped">Shipped ✓</button>
+              </div>
+
+              <div class="toolbar-controls">
+                <div class="board-search-wrap">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input type="search" id="board-search" placeholder="Search requests..." aria-label="Search feature requests" />
+                </div>
+
+                <select id="board-cat-filter" class="board-select" aria-label="Filter by category">
+                  <option value="all">All categories</option>
+                  <option value="Workout Flow">Workout Flow</option>
+                  <option value="Widgets & Kettle">Widgets &amp; Kettle</option>
+                  <option value="Analytics & PRs">Analytics &amp; PRs</option>
+                  <option value="Nutrition & Body">Nutrition &amp; Body</option>
+                  <option value="Platforms & Sync">Platforms &amp; Sync</option>
+                </select>
+
+                <select id="board-sort" class="board-select" aria-label="Sort requests">
+                  <option value="votes">Top Voted</option>
+                  <option value="newest">Newest</option>
+                  <option value="comments">Most Discussed</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Rendered Feature Request Cards -->
+            <div class="feature-list" id="feature-list" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. FOUNDER STORY — "WHY THIS EXISTS" (Chris Raroque indie maker trust section) -->
+    <section class="section" id="story">
+      <div class="container">
+        <div class="glass-card story-card">
+          <div class="story-badge-col">
+            <div class="founder-avatar">
+              <img src="landing/assets/logo.png" alt="WLTR emblem" />
+            </div>
+            <div class="founder-meta">
+              <strong>Waltteri Hämäläinen</strong>
+              <span>Solo Maker · WLTR</span>
+              <span>Tampere, Finland 🇫🇮</span>
+            </div>
+          </div>
+
+          <div class="story-text-col">
+            <span class="section-kicker">WHY LFT EXISTS</span>
+            <h2>I wanted a gym log that got out of my way between heavy sets.</h2>
+            <p>
+              Every lifting app I tried fell into one of two traps: either it looked like a 2012 Excel sheet where logging a single drop-set took twelve tiny taps, or it tried to turn my Tuesday leg session into a social network with notifications shaming me for taking a recovery day.
+            </p>
+            <p>
+              So I built <strong>LFT (Less Friction Training)</strong> for myself first. Big, tactile liquid-glass cards you can swipe one-handed while catching your breath. Plate math that actually knows my gym’s Smith machine weighs 15 kg. Rest days treated as real training progress. And zero ads or health-data harvesting — ever.
+            </p>
+            <p>
+              Because LFT is built independently, there’s no corporate roadmap committee. When you upvote an idea on the <a href="#feature-board">Feature Board above</a> or email me directly at <a href="mailto:wltr.dev@gmail.com">wltr.dev@gmail.com</a>, I read every single word.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. HONEST PRICING (Matches LFT Free vs LFT Pro + Lifetime option) -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">SIMPLE, HONEST PRICING</span>
+          <h2 class="section-title">Free to lift forever. Pro when you want deep coaching.</h2>
+          <p class="section-sub">No ads on Free. No artificial set or workout caps. Upgrade monthly, yearly, or pay once for Lifetime.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Free Tier -->
+          <div class="glass-card price-card">
+            <div class="price-tier">LFT FREE</div>
+            <div class="price-amount">0 € <span class="price-period">/ forever</span></div>
+            <p class="price-blurb">Everything you need for fast, zero-friction workouts at the gym.</p>
+
+            <ul class="price-list">
+              <li>✓ Unlimited workout logging, sets &amp; supersets</li>
+              <li>✓ Vertical Focus mode &amp; pinch-to-Overview</li>
+              <li>✓ Rep-aware rest timer &amp; lock-screen countdown</li>
+              <li>✓ 350+ exercises, custom exercises &amp; 12 splits</li>
+              <li>✓ Kettle 2×2 &amp; 4×2 home screen widgets</li>
+              <li>✓ Lossless Hevy, Strong &amp; LFT CSV import/export</li>
+              <li>✓ Midnight, Noir &amp; Blush Liquid Glass themes</li>
+              <li>✓ Last 30 days of workout history &amp; 3 progress photos</li>
+            </ul>
+
+            <a href="https://play.google.com/store/apps/details?id=com.liquidlift.app" target="_blank" rel="noopener" class="btn-glass price-cta">
+              Start Free on Google Play
+            </a>
+          </div>
+
+          <!-- LFT Pro Tier -->
+          <div class="glass-card price-card price-card-pro">
+            <div class="pro-ribbon">MOST POPULAR · SAVE 50% YEARLY</div>
+            <div class="price-tier pro-gold">LFT PRO ✦</div>
+            <div class="price-amount">2,50 € <span class="price-period">/ mo</span></div>
+            <p class="price-sub-options">29,99 € billed yearly · 4,99 €/mo flexible · or <strong>59,99 € Lifetime once</strong></p>
+
+            <ul class="price-list">
+              <li>✦ <strong>Unlimited</strong> all-time workout &amp; PR timeline</li>
+              <li>✦ <strong>LFT Rewind</strong> monthly story recap &amp; share poster</li>
+              <li>✦ 3-month, 1-year &amp; all-time e1RM strength curves</li>
+              <li>✦ Smart weekly split generator tailored to your goals</li>
+              <li>✦ Multiple gym profiles (home, main &amp; travel bars/cables)</li>
+              <li>✦ Unlimited cloud progress photos &amp; Before/After slider</li>
+              <li>✦ Full body composition &amp; circumference trends</li>
+              <li>✦ All 8 themes, 12 accent colours &amp; all 6 typefaces</li>
+            </ul>
+
+            <a href="https://play.google.com/store/apps/details?id=com.liquidlift.app" target="_blank" rel="noopener" class="btn-gold price-cta">
+              Unlock LFT Pro in App
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FAQ ACCORDION -->
+    <section class="section" id="faq">
+      <div class="container faq-container">
+        <div class="section-header">
+          <span class="section-kicker">FAQ</span>
+          <h2 class="section-title">Questions lifters actually ask.</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="glass-card faq-item" open>
+            <summary>Do I have to create an account to use LFT?</summary>
+            <p>Nope. Guest mode works out of the box and keeps 100% of your workouts, routines, and measurements locally on your phone. Sign in with Google only if and when you want encrypted cloud backup across devices.</p>
+          </details>
+
+          <details class="glass-card faq-item">
+            <summary>Can I bring my workout history from Hevy or Strong?</summary>
+            <p>Yes — in More Settings → Data &amp; Backup, tap <strong>Import CSV</strong>. LFT automatically recognizes Hevy, Strong, and LFT CSV exports, matches exercises cleanly, and preserves every set and PR. You can also export a complete UTF-8 CSV backup anytime.</p>
+          </details>
+
+          <details class="glass-card faq-item">
+            <summary>Do you sell my health data or use ad trackers?</summary>
+            <p>Never. LFT contains zero ads, zero advertising IDs, and never sells or shares personal or health data. Cloud storage runs in Google Firebase’s <code>europe-west2</code> (London, GDPR adequacy) region with explicit GDPR Art. 9 consent, and you can permanently delete your account and cloud data in two taps inside Settings.</p>
+          </details>
+
+          <details class="glass-card faq-item">
+            <summary>What happens to my streak when I take rest days?</summary>
+            <p>Streaks in LFT are <strong>weekly</strong> (for example 3 or 4 workouts per week), never daily punishment. Planned recovery days count toward your weekly structure — because muscles grow while you recover.</p>
+          </details>
+
+          <details class="glass-card faq-item">
+            <summary>How do I get a feature added to LFT?</summary>
+            <p>Post it or upvote it on the <a href="#feature-board">Feature Board</a> right on this page! Recent shipped features — like long-pressing any accent colour to match split cards and LFT Rewind — came directly from user requests.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA BANNER -->
+    <section class="section final-cta-section">
+      <div class="container">
+        <div class="glass-card final-cta-card">
+          <img src="landing/assets/logo.png" alt="LFT emblem" class="final-logo" />
+          <h2>Ready for your cleanest session yet?</h2>
+          <p>Free download. Zero ads. Built for your next PR.</p>
+          <div class="hero-cta-row justify-center">
+            <a href="https://play.google.com/store/apps/details?id=com.liquidlift.app" target="_blank" rel="noopener" class="btn-primary btn-lg">
+              Download on Google Play
+            </a>
+            <a href="#feature-board" class="btn-glass btn-lg">
+              Open Feature Board
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand-link">
+          <img src="landing/assets/logo.png" alt="LFT" class="brand-logo" />
+          <span class="brand-wordmark">LFT</span>
+        </div>
+        <p>LFT: Lift. Focus. Thrive. — Crafted independently in Tampere, Finland by Waltteri Hämäläinen (Hämäläinen STate &amp; Suunnittelu).</p>
+      </div>
+
+      <div class="footer-links">
+        <div>
+          <h4>Product</h4>
+          <a href="#how-it-works">How it works</a>
+          <a href="#features">Plate math &amp; Search</a>
+          <a href="#widgets">Kettle Widgets</a>
+          <a href="#feature-board">Feature Board</a>
+          <a href="#pricing">LFT Pro</a>
+        </div>
+        <div>
+          <h4>Community &amp; Legal</h4>
+          <a href="https://play.google.com/store/apps/details?id=com.liquidlift.app" target="_blank" rel="noopener">Google Play Store</a>
+          <a href="https://discord.gg/fj789yDzR7" target="_blank" rel="noopener">Discord</a>
+          <a href="https://www.instagram.com/getlft/" target="_blank" rel="noopener">Instagram @getlft</a>
+          <a href="https://www.tiktok.com/@lftgymapp" target="_blank" rel="noopener">TikTok @lftgymapp</a>
+          <a href="https://www.youtube.com/@Lftgymapp" target="_blank" rel="noopener">YouTube @Lftgymapp</a>
+          <a href="https://sites.google.com/view/applft" target="_blank" rel="noopener">Privacy Policy &amp; Terms</a>
+          <a href="mailto:wltr.dev@gmail.com">wltr.dev@gmail.com</a>
+        </div>
+      </div>
     </div>
-    <ul class="list reveal" id="links"></ul>
-  </section>
-
-  <!-- FAQ -->
-  <section class="section wrap narrow" aria-labelledby="faq-title">
-    <div class="section-head reveal">
-      <p class="eyebrow dim">Questions</p>
-      <h2 id="faq-title">Good to know.</h2>
+    <div class="container footer-bottom">
+      <span>© 2026 LFT · Made by WLTR</span>
+      <span>Zero ads · Health data never sold</span>
     </div>
-    <div class="faq reveal" id="faq"></div>
-  </section>
+  </footer>
 
-  <!-- END CARD -->
-  <section class="end wrap reveal">
-    <div class="logo"><img src="assets/logo.webp" alt="" width="800" height="318" loading="lazy"></div>
-    <h2>Lift more. Tap less.</h2>
-    <p class="sub">LFT — zero-friction gym tracking</p>
-    <div class="ctas" id="endCtas"></div>
-    <button class="share" id="shareBtn" type="button">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
-      Share this page
-    </button>
-  </section>
-</main>
-
-<footer class="wrap" id="footer"></footer>
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<script>
-/* ============================================
-   SETTINGS: edit these
-   ============================================ */
-const CONFIG = {
-  name: "LFT",
-  lede: "Zero-friction gym tracking. One exercise, one card, one tap to log a set.",
-  hint: "Android first · Help shape what LFT becomes",
-  footer: "© 2026 LFT Gym App",
-  email: "",
-
-  // Main call to action (the pink button)
-  discord: "https://discord.gg/fj789yDzR7",
-
-  // Store links. Leave empty "" and the button shows "Coming soon".
-  // If ios stays empty, no App Store button is shown at all.
-  stores: {
-    android: "https://play.google.com/store/apps/details?id=com.liquidlift.app",
-    ios: ""
-  },
-
-  // Small extras under the feature cards
-  also: [
-    { icon: "timer", text: "Rest timers" },
-    { icon: "chart", text: "Progress charts" },
-    { icon: "moon",  text: "Three themes" }
-  ],
-
-  faq: [
-    { q: "Which devices are supported?", a: "LFT is Android-only for now. Join the Discord to be the first to hear about new platforms." },
-    { q: "How can I join the beta?", a: "Join our Discord community and say hi in #introductions. Testers get early builds before everyone else." },
-    { q: "Where can I read the privacy policy?", a: "Open “App info & privacy policy” in the list above." },
-    { q: "How can I get in touch?", a: "Join our Discord, or send us a message on Instagram or TikTok and we will get back to you." }
-  ],
-
-  links: [
-    { label: "Discord community & beta", sub: "Help shape what LFT becomes", icon: "discord", web: "https://discord.gg/fj789yDzR7" },
-    { label: "Instagram", sub: "@getlft", icon: "instagram", web: "https://www.instagram.com/getlft/" },
-    { label: "TikTok", sub: "@lftgymapp", icon: "tiktok", web: "https://www.tiktok.com/@lftgymapp",
-      ios: "snssdk1128://user/profile/lftgymapp", android: "snssdk1128://user/profile/lftgymapp", androidPackage: "com.zhiliaoapp.musically" },
-    { label: "YouTube", sub: "@Lftgymapp", icon: "youtube", web: "https://www.youtube.com/@Lftgymapp",
-      ios: "youtube://www.youtube.com/@Lftgymapp", android: "youtube://www.youtube.com/@Lftgymapp", androidPackage: "com.google.android.youtube" },
-    { label: "App info & privacy policy", icon: "info", web: "https://sites.google.com/view/applft?usp=sharing" }
-  ],
-
-  video: {
-    hd: "assets/lft-trailer-1080.mp4",
-    sd: "assets/lft-trailer-720.mp4"
-  }
-};
-
-/* ============================================
-   LOGIC
-   ============================================ */
-const $ = (id) => document.getElementById(id);
-const root = document.documentElement;
-const reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-const isAndroid = /android/i.test(navigator.userAgent || '');
-
-const ICONS = {
-  instagram: { bg: "linear-gradient(45deg,#f9a03f 0%,#e1306c 50%,#833ab4 100%)",
-    svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>' },
-  tiktok: { bg: "#000",
-    svg: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg>' },
-  youtube: { bg: "#ff0033",
-    svg: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.76-1.77C18.3 5 12 5 12 5s-6.3 0-7.84.43A2.5 2.5 0 0 0 2.4 7.2C2 8.76 2 12 2 12s0 3.24.4 4.8a2.5 2.5 0 0 0 1.76 1.77C5.7 19 12 19 12 19s6.3 0 7.84-.43a2.5 2.5 0 0 0 1.76-1.77C22 15.24 22 12 22 12s0-3.24-.4-4.8zM10 15V9l5.2 3-5.2 3z"/></svg>' },
-  discord: { bg: "#5865f2",
-    svg: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.32 4.37A19.8 19.8 0 0 0 15.39 2.8a13.9 13.9 0 0 0-.63 1.3 18.4 18.4 0 0 0-5.52 0 13.6 13.6 0 0 0-.64-1.3 19.7 19.7 0 0 0-4.93 1.54C.54 9.04-.31 13.58.11 18.06a19.9 19.9 0 0 0 6.04 3.05c.49-.66.92-1.36 1.29-2.1a12.9 12.9 0 0 1-2.03-.97c.17-.13.34-.26.5-.39a14.2 14.2 0 0 0 12.18 0l.5.39c-.65.38-1.33.71-2.04.97.37.74.8 1.44 1.29 2.1a19.8 19.8 0 0 0 6.05-3.05c.5-5.19-.84-9.69-3.57-13.69zM8.02 15.33c-1.18 0-2.16-1.09-2.16-2.42s.96-2.42 2.16-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.33-.96 2.42-2.16 2.42zm7.96 0c-1.18 0-2.16-1.09-2.16-2.42s.96-2.42 2.16-2.42c1.21 0 2.18 1.1 2.16 2.42 0 1.33-.95 2.42-2.16 2.42z"/></svg>' },
-  mail: { bg: "#0a84ff",
-    svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/></svg>' },
-  info: { bg: "linear-gradient(160deg,#f6a8c2,#c2185b)",
-    svg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>' }
-};
-const SMALL_ICONS = {
-  timer: '<circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M9 2h6"/>',
-  chart: '<path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/>',
-  moon:  '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>'
-};
-const CHEVRON = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
-const PLAY_SVG = '<svg viewBox="0 0 512 512" aria-hidden="true"><path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z"/></svg>';
-const APPLE_SVG = '<svg viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>';
-
-/* ---------- Text ---------- */
-$('lede').textContent = CONFIG.lede;
-$('heroHint').textContent = CONFIG.hint;
-$('footer').textContent = CONFIG.footer;
-
-/* ---------- Buttons (hero + end card) ---------- */
-function makeButtons(target) {
-  const frag = document.createDocumentFragment();
-
-  const discord = document.createElement('a');
-  discord.className = 'btn primary';
-  discord.href = CONFIG.discord; discord.target = '_blank'; discord.rel = 'noopener';
-  discord.innerHTML = ICONS.discord.svg + '<span>Join our Discord</span>';
-  frag.appendChild(discord);
-
-  const stores = [['android', 'Google Play', PLAY_SVG, 'Get it on']];
-  if (CONFIG.stores.ios) stores.push(['ios', 'App Store', APPLE_SVG, 'Download on']);
-  stores.forEach(([key, title, svg, pre]) => {
-    const url = CONFIG.stores[key];
-    const a = document.createElement('a');
-    a.className = 'btn secondary';
-    a.innerHTML = svg + '<span class="two"><small></small><span></span></span>';
-    a.querySelector('small').textContent = url ? pre : 'Coming soon';
-    a.querySelector('.two > span').textContent = title;
-    if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; }
-    else { a.setAttribute('aria-disabled', 'true'); a.setAttribute('role', 'link'); }
-    // On the matching phone, put the store button first
-    if ((key === 'android' && isAndroid && url) || (key === 'ios' && isIOS && url)) frag.insertBefore(a, frag.firstChild);
-    else frag.appendChild(a);
-  });
-  target.appendChild(frag);
-}
-makeButtons($('heroCtas'));
-makeButtons($('endCtas'));
-
-/* ---------- Extras ---------- */
-CONFIG.also.forEach((x) => {
-  const s = document.createElement('span');
-  s.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + (SMALL_ICONS[x.icon] || SMALL_ICONS.timer) + '</svg><b></b>';
-  s.querySelector('b').textContent = x.text;
-  s.querySelector('b').style.fontWeight = '500';
-  $('also').appendChild(s);
-});
-
-/* ---------- Links ---------- */
-if (CONFIG.email) CONFIG.links.push({ label: "Contact us", sub: CONFIG.email, icon: "mail", web: "mailto:" + CONFIG.email });
-CONFIG.links.forEach((link) => {
-  const icon = ICONS[link.icon] || ICONS.info;
-  const li = document.createElement('li');
-  const a = document.createElement('a');
-  a.className = 'row';
-  a.href = link.web;
-  if (/^https?:/.test(link.web)) { a.target = '_blank'; a.rel = 'noopener'; }
-  a.innerHTML = '<span class="tile" style="background:' + icon.bg + '">' + icon.svg + '</span><span class="label"><span></span></span>' + CHEVRON;
-  a.querySelector('.label > span').textContent = link.label;
-  if (link.sub) { const s = document.createElement('small'); s.textContent = link.sub; a.querySelector('.label').appendChild(s); }
-  a.addEventListener('click', (e) => { if (openInApp(link)) e.preventDefault(); });
-  li.appendChild(a);
-  $('links').appendChild(li);
-});
-
-/* ---------- FAQ ---------- */
-CONFIG.faq.forEach((item) => {
-  const d = document.createElement('details');
-  d.innerHTML = '<summary><span></span>' + CHEVRON + '</summary><p></p>';
-  d.querySelector('span').textContent = item.q;
-  d.querySelector('p').textContent = item.a;
-  $('faq').appendChild(d);
-});
-
-/* ---------- Theme switcher ---------- */
-const metaTheme = document.querySelector('meta[name="theme-color"]');
-const themeButtons = document.querySelectorAll('[data-set-theme]');
-function applyTheme(t, save) {
-  root.setAttribute('data-theme', t);
-  themeButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setTheme === t)));
-  if (metaTheme) metaTheme.setAttribute('content', getComputedStyle(root).getPropertyValue('--meta').trim() || '#0e0a0d');
-  if (save) { try { localStorage.setItem('lft-theme', t); } catch (e) {} }
-}
-applyTheme(root.getAttribute('data-theme'), false);
-themeButtons.forEach((b) => b.addEventListener('click', () => applyTheme(b.dataset.setTheme, true)));
-
-/* ---------- Sticky bar ---------- */
-const topBar = $('top');
-const onScroll = () => topBar.classList.toggle('scrolled', window.scrollY > 120);
-window.addEventListener('scroll', onScroll, { passive: true });
-onScroll();
-
-/* ---------- Reveal on scroll ---------- */
-if ('IntersectionObserver' in window && !reduceMotion) {
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
-  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
-} else {
-  document.querySelectorAll('.reveal').forEach((el) => el.classList.add('in'));
-}
-
-/* ---------- Video ---------- */
-(function () {
-  const v = $('trailer'), screen = $('screen'), bar = $('bar');
-  const playBtn = $('playBtn'), soundBtn = $('soundBtn'), fsBtn = $('fsBtn'), bigPlay = $('bigPlay');
-  const saveData = navigator.connection && navigator.connection.saveData;
-  const small = window.matchMedia('(max-width: 760px)').matches;
-  let userPaused = reduceMotion || saveData;   // respect reduced motion / data saver: wait for a tap
-  let loaded = false, visible = false, idleTimer, raf;
-
-  function load() {
-    if (loaded) return;
-    loaded = true;
-    v.src = (small || saveData) ? CONFIG.video.sd : CONFIG.video.hd;
-    v.preload = 'auto';
-  }
-  function play() { load(); const p = v.play(); if (p && p.catch) p.catch(() => setState()); }
-  function setState() {
-    const paused = v.paused;
-    screen.classList.toggle('paused', paused);
-    playBtn.setAttribute('aria-label', paused ? 'Play' : 'Pause');
-    playBtn.querySelector('.i-pause').style.display = paused ? 'none' : '';
-    playBtn.querySelector('.i-play').style.display = paused ? '' : 'none';
-    const on = !v.muted;
-    soundBtn.setAttribute('aria-pressed', String(on));
-    soundBtn.querySelector('span').textContent = on ? 'Sound on' : 'Sound off';
-    soundBtn.querySelector('.wave').style.display = on ? '' : 'none';
-    soundBtn.querySelector('.mute').style.display = on ? 'none' : '';
-  }
-  function tick() {
-    if (v.duration) bar.style.transform = 'scaleX(' + (v.currentTime / v.duration) + ')';
-    if (!v.paused) raf = requestAnimationFrame(tick);
-  }
-  function wake() {
-    screen.classList.remove('idle');
-    clearTimeout(idleTimer);
-    idleTimer = setTimeout(() => { if (!v.paused) screen.classList.add('idle'); }, 2600);
-  }
-
-  v.addEventListener('play', () => { setState(); cancelAnimationFrame(raf); tick(); wake(); });
-  v.addEventListener('pause', () => { setState(); cancelAnimationFrame(raf); screen.classList.remove('idle'); });
-  v.addEventListener('volumechange', setState);
-
-  playBtn.addEventListener('click', (e) => { e.stopPropagation(); if (v.paused) { userPaused = false; play(); } else { userPaused = true; v.pause(); } });
-  bigPlay.addEventListener('click', (e) => { e.stopPropagation(); userPaused = false; play(); });
-  soundBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    v.muted = !v.muted;
-    if (!v.muted && v.paused) { userPaused = false; play(); }
-  });
-  fsBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    load();
-    v.muted = false;
-    if (v.requestFullscreen) v.requestFullscreen().catch(() => {});
-    else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
-    if (v.paused) { userPaused = false; play(); }
-  });
-  v.addEventListener('click', () => { if (v.paused) { userPaused = false; play(); } else { userPaused = true; v.pause(); } });
-  screen.addEventListener('pointermove', wake);
-  screen.addEventListener('touchstart', wake, { passive: true });
-
-  // Play only while the video is on screen (saves battery and data)
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
-      if (visible && !userPaused) play();
-      else if (!visible && !v.paused) v.pause();
-    }, { threshold: 0.25 }).observe(screen);
-  } else if (!userPaused) play();
-
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) v.pause();
-    else if (visible && !userPaused) play();
-  });
-  setState();
-})();
-
-/* ---------- Share ---------- */
-let toastTimer;
-function toast(msg) {
-  const t = $('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
-}
-$('shareBtn').addEventListener('click', async () => {
-  const data = { title: 'LFT · Lift more. Tap less.', text: 'Zero-friction gym tracking.', url: location.href };
-  if (navigator.share) {
-    try { await navigator.share(data); } catch (e) { /* cancelled */ }
-    return;
-  }
-  try { await navigator.clipboard.writeText(location.href); toast('Link copied'); }
-  catch (e) { toast('Copy the link from the address bar'); }
-});
-
-/* ---------- Open social apps directly on phones ---------- */
-function openInApp(link) {
-  if (isAndroid && link.android && link.androidPackage) {
-    const scheme = link.android.split('://')[0];
-    const path = link.android.replace(/^[a-z0-9]+:\/\//i, '');
-    location.href = 'intent://' + path + '#Intent;scheme=' + scheme + ';package=' + link.androidPackage +
-      ';S.browser_fallback_url=' + encodeURIComponent(link.web) + ';end';
-    return true;
-  }
-  if (isIOS && link.ios) { openIOSApp(link.ios, link.web); return true; }
-  return false;
-}
-function openIOSApp(scheme, webUrl) {
-  const start = Date.now();
-  let left = false;
-  const mark = () => { left = true; };
-  document.addEventListener('visibilitychange', mark);
-  window.addEventListener('pagehide', mark);
-  location.href = scheme;
-  setTimeout(() => {
-    document.removeEventListener('visibilitychange', mark);
-    window.removeEventListener('pagehide', mark);
-    if (!left && !document.hidden && Date.now() - start < 2500) location.href = webUrl;
-  }, 1200);
-}
-</script>
+  <script src="landing/app.js"></script>
 </body>
 </html>
