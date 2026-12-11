@@ -1,0 +1,85 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn()
+        && request.auth.token.email == 'wltr.dev@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+    function ideaPath(id) { return /databases/$(database)/documents/ideas/$(id); }
+    function votePath(id, uid) { return /databases/$(database)/documents/ideas/$(id)/votes/$(uid); }
+
+    // Feature Board: one idea per person (document id == the visitor's uid)
+    match /ideas/{ideaId} {
+      allow read: if true;
+
+      allow create: if isAdmin() || (
+        signedIn()
+        && ideaId == request.auth.uid
+        && request.resource.data.keys().hasOnly(['title','desc','category','status','votes','author','ownerUid','createdAt'])
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.status == 'review'
+        && request.resource.data.votes == 1
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.title is string
+        && request.resource.data.title.size() >= 4 && request.resource.data.title.size() <= 90
+        && request.resource.data.desc is string
+        && request.resource.data.desc.size() >= 6 && request.resource.data.desc.size() <= 420
+        && request.resource.data.author is string && request.resource.data.author.size() <= 32
+        && request.resource.data.category in ['Workout Flow','Widgets & Kettle','Analytics & PRs','Nutrition & Body','Platforms & Sync']
+        && existsAfter(votePath(ideaId, request.auth.uid))
+      );
+
+      // Visitors may only change the vote counter by exactly +1 / -1, together with their own vote doc.
+      allow update: if isAdmin() || (
+        signedIn()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['votes'])
+        && (
+          (request.resource.data.votes == resource.data.votes + 1
+            && !exists(votePath(ideaId, request.auth.uid))
+            && existsAfter(votePath(ideaId, request.auth.uid)))
+          ||
+          (request.resource.data.votes == resource.data.votes - 1
+            && exists(votePath(ideaId, request.auth.uid))
+            && !existsAfter(votePath(ideaId, request.auth.uid)))
+        )
+      );
+
+      allow delete: if isAdmin() || (signedIn() && resource.data.ownerUid == request.auth.uid);
+
+      match /votes/{voteId} {
+        allow read: if signedIn();
+        allow create, update: if signedIn()
+          && voteId == request.auth.uid
+          && request.resource.data.uid == request.auth.uid;
+        allow delete: if signedIn() && (
+          voteId == request.auth.uid
+          || isAdmin()
+          || get(ideaPath(ideaId)).data.ownerUid == request.auth.uid
+        );
+      }
+
+      match /comments/{commentId} {
+        allow create: if signedIn()
+          && request.resource.data.keys().hasOnly(['author','text','uid','founder','createdAt'])
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.text is string
+          && request.resource.data.text.size() >= 1 && request.resource.data.text.size() <= 240
+          && request.resource.data.author is string && request.resource.data.author.size() <= 32
+          && request.resource.data.createdAt == request.time
+          && (request.resource.data.founder == false || isAdmin());
+        allow delete: if isAdmin() || (signedIn() && (
+          resource.data.uid == request.auth.uid
+          || get(ideaPath(ideaId)).data.ownerUid == request.auth.uid
+        ));
+      }
+    }
+
+    // Lets the page read every comment with one listener
+    match /{path=**}/comments/{commentId} {
+      allow read: if true;
+    }
+  }
+}

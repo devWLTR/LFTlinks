@@ -465,7 +465,256 @@
     justAddedId: null,
   };
 
+  /* ── 2b. SHARED BOARD BACKEND (Firebase Firestore + Auth). Off until landing/firebase-config.js is filled in. ── */
+  const FB_CFG = window.LFT_FIREBASE || {};
+  const CLOUD = Boolean(FB_CFG.apiKey && FB_CFG.projectId);
+  const ADMIN_EMAIL = 'wltr.dev@gmail.com';
+  const cloud = { uid: null, email: null, isAdmin: false, db: null, auth: null, fs: null, au: null, comments: {}, voteChecked: new Set(), err: '' };
+
+  function cloudAuthorName() {
+    const v = (document.getElementById('feat-author')?.value || '').trim();
+    return cloud.isAdmin ? 'Waltteri · WLTR' : v || 'Community Lifter';
+  }
+
+  function cloudMsg(text, ok) {
+    const el = document.getElementById('composer-status');
+    if (!el) return;
+    el.removeAttribute('hidden');
+    el.style.color = ok ? 'var(--success)' : 'var(--danger)';
+    el.textContent = text;
+    clearTimeout(cloudMsg.t);
+    cloudMsg.t = setTimeout(() => el.setAttribute('hidden', ''), 5000);
+  }
+
+  function updateAdminUi() {
+    document.body.classList.toggle('is-admin', cloud.isAdmin);
+    const card = document.querySelector('.composer-card');
+    const loginLink = document.getElementById('admin-login');
+    if (loginLink) loginLink.textContent = cloud.isAdmin ? 'Admin: sign out' : 'Admin';
+    if (!card) return;
+    let bar = document.getElementById('admin-bar');
+    if (!bar) {
+      bar = document.createElement('div');
+      bar.id = 'admin-bar';
+      bar.className = 'admin-bar';
+      bar.hidden = true;
+      bar.innerHTML = '<strong>Admin mode</strong><span>You can delete anything, change status and reply as Founder.</span>' +
+        '<div class="admin-bar-row"><button type="button" class="btn-glass btn-sm" id="admin-seed">Load starter roadmap</button></div>';
+      card.insertBefore(bar, card.firstChild);
+      bar.querySelector('#admin-seed').addEventListener('click', cloudSeedRoadmap);
+      const grp = document.createElement('div');
+      grp.className = 'field-group';
+      grp.id = 'admin-status-group';
+      grp.hidden = true;
+      grp.innerHTML = '<label for="admin-status">Status (admin)</label><select id="admin-status" class="board-select">' +
+        '<option value="review">Under Review</option><option value="planned">Planned</option>' +
+        '<option value="in-progress">In Progress</option><option value="shipped">Shipped ✓</option></select>';
+      const submit = card.querySelector('.composer-submit');
+      submit.parentNode.insertBefore(grp, submit);
+    }
+    bar.hidden = !cloud.isAdmin;
+    document.getElementById('admin-status-group').hidden = !cloud.isAdmin;
+  }
+
+  async function initCloud() {
+    const base = 'https://www.gstatic.com/firebasejs/10.14.1/';
+    try {
+      const [appM, authM, fsM] = await Promise.all([
+        import(base + 'firebase-app.js'),
+        import(base + 'firebase-auth.js'),
+        import(base + 'firebase-firestore.js'),
+      ]);
+      const app = appM.initializeApp(FB_CFG);
+      cloud.auth = authM.getAuth(app);
+      cloud.au = authM;
+      cloud.fs = fsM;
+      cloud.db = fsM.getFirestore(app);
+
+      authM.onAuthStateChanged(cloud.auth, (u) => {
+        cloud.uid = u ? u.uid : null;
+        cloud.email = u ? u.email : null;
+        cloud.isAdmin = Boolean(u && u.email === ADMIN_EMAIL && u.emailVerified);
+        cloud.voteChecked = new Set();
+        boardState.votedIds = [];
+        boardState.items.forEach((it) => { it.own = it.ownerUid === cloud.uid; });
+        updateAdminUi();
+        cloudCheckVotes();
+        renderBoard();
+      });
+      if (!cloud.auth.currentUser) await authM.signInAnonymously(cloud.auth);
+
+      fsM.onSnapshot(fsM.collection(cloud.db, 'ideas'), (snap) => {
+        boardState.items = snap.docs.map((d) => {
+          const x = d.data();
+          return {
+            id: d.id,
+            title: x.title || '',
+            desc: x.desc || '',
+            category: x.category || 'Workout Flow',
+            status: x.status || 'review',
+            votes: Number(x.votes) || 0,
+            author: x.author || '',
+            ownerUid: x.ownerUid || '',
+            own: x.ownerUid === cloud.uid,
+            createdAt: x.createdAt && x.createdAt.toMillis ? x.createdAt.toMillis() : Date.now(),
+            comments: cloud.comments[d.id] || [],
+          };
+        });
+        cloudCheckVotes();
+        renderBoard();
+      }, (err) => { cloud.err = err.message; cloudMsg('Board offline: ' + err.message, false); });
+
+      fsM.onSnapshot(fsM.collectionGroup(cloud.db, 'comments'), (snap) => {
+        const by = {};
+        snap.docs.forEach((d) => {
+          const x = d.data();
+          const ideaId = d.ref.parent.parent.id;
+          (by[ideaId] = by[ideaId] || []).push({
+            id: d.id, author: x.author, text: x.text, founder: Boolean(x.founder),
+            t: x.createdAt && x.createdAt.toMillis ? x.createdAt.toMillis() : Date.now(),
+          });
+        });
+        Object.values(by).forEach((a) => a.sort((m, n) => m.t - n.t));
+        cloud.comments = by;
+        boardState.items.forEach((it) => { it.comments = by[it.id] || []; });
+        renderBoard();
+      });
+    } catch (e) {
+      cloud.err = String(e && e.message || e);
+      cloudMsg('Could not connect the board: ' + cloud.err, false);
+    }
+  }
+
+  async function cloudCheckVotes() {
+    if (!cloud.db || !cloud.uid) return;
+    const { doc, getDoc } = cloud.fs;
+    const uid = cloud.uid;
+    const todo = boardState.items.filter((it) => !cloud.voteChecked.has(it.id));
+    if (!todo.length) return;
+    todo.forEach((it) => cloud.voteChecked.add(it.id));
+    await Promise.all(todo.map(async (it) => {
+      try {
+        const s = await getDoc(doc(cloud.db, 'ideas', it.id, 'votes', uid));
+        if (s.exists() && !boardState.votedIds.includes(it.id)) boardState.votedIds.push(it.id);
+      } catch (_) {}
+    }));
+    if (cloud.uid === uid) renderBoard();
+  }
+
+  async function cloudVote(id) {
+    if (!cloud.db || !cloud.uid) { cloudMsg('Still connecting, try again in a second.', false); return; }
+    const { doc, writeBatch, increment, serverTimestamp } = cloud.fs;
+    const uid = cloud.uid;
+    const iRef = doc(cloud.db, 'ideas', id);
+    const vRef = doc(cloud.db, 'ideas', id, 'votes', uid);
+    const had = hasVoted(id);
+    const item = boardState.items.find((x) => x.id === id);
+    if (item) item.votes = Math.max(0, item.votes + (had ? -1 : 1));
+    boardState.votedIds = had ? boardState.votedIds.filter((v) => v !== id) : boardState.votedIds.concat(id);
+    renderBoard();
+    try {
+      const b = writeBatch(cloud.db);
+      if (had) { b.delete(vRef); b.update(iRef, { votes: increment(-1) }); }
+      else { b.set(vRef, { uid, createdAt: serverTimestamp() }); b.update(iRef, { votes: increment(1) }); }
+      await b.commit();
+    } catch (e) {
+      cloudMsg('Vote failed: ' + e.message, false);
+    }
+  }
+
+  async function cloudSubmit({ title, desc, author, category }) {
+    if (!cloud.db || !cloud.uid) return 'Still connecting, try again in a second.';
+    const { doc, collection, writeBatch, serverTimestamp } = cloud.fs;
+    const uid = cloud.uid;
+    try {
+      const b = writeBatch(cloud.db);
+      if (cloud.isAdmin) {
+        const ref = doc(collection(cloud.db, 'ideas'));
+        const status = document.getElementById('admin-status')?.value || 'review';
+        b.set(ref, { title, desc, category, status, votes: 0, author: 'Waltteri · WLTR', ownerUid: uid, createdAt: serverTimestamp() });
+      } else {
+        if (boardState.items.some((it) => it.ownerUid === uid)) {
+          return 'You already have an idea on the board. Delete it first to post a new one.';
+        }
+        b.set(doc(cloud.db, 'ideas', uid), { title, desc, category, status: 'review', votes: 1, author, ownerUid: uid, createdAt: serverTimestamp() });
+        b.set(doc(cloud.db, 'ideas', uid, 'votes', uid), { uid, createdAt: serverTimestamp() });
+      }
+      await b.commit();
+      return null;
+    } catch (e) {
+      return e.code === 'permission-denied' ? 'Not allowed (one idea per person, or the board rules block this).' : e.message;
+    }
+  }
+
+  async function cloudDeleteIdea(id) {
+    if (!cloud.db) return;
+    const { doc, collection, getDocs, writeBatch } = cloud.fs;
+    try {
+      const [vs, cs] = await Promise.all([
+        getDocs(collection(cloud.db, 'ideas', id, 'votes')),
+        getDocs(collection(cloud.db, 'ideas', id, 'comments')),
+      ]);
+      const refs = vs.docs.map((d) => d.ref).concat(cs.docs.map((d) => d.ref));
+      for (let i = 0; i < refs.length; i += 400) {
+        const b = writeBatch(cloud.db);
+        refs.slice(i, i + 400).forEach((r) => b.delete(r));
+        await b.commit();
+      }
+      const b = writeBatch(cloud.db);
+      b.delete(doc(cloud.db, 'ideas', id));
+      await b.commit();
+      cloud.voteChecked.delete(id);
+    } catch (e) {
+      cloudMsg('Delete failed: ' + e.message, false);
+    }
+  }
+
+  async function cloudDeleteComment(ideaId, commentId) {
+    try { await cloud.fs.deleteDoc(cloud.fs.doc(cloud.db, 'ideas', ideaId, 'comments', commentId)); }
+    catch (e) { cloudMsg('Delete failed: ' + e.message, false); }
+  }
+
+  async function cloudComment(ideaId, text) {
+    if (!cloud.db || !cloud.uid) return;
+    const { addDoc, collection, serverTimestamp } = cloud.fs;
+    try {
+      await addDoc(collection(cloud.db, 'ideas', ideaId, 'comments'), {
+        author: cloudAuthorName(), text, uid: cloud.uid, founder: cloud.isAdmin, createdAt: serverTimestamp(),
+      });
+    } catch (e) { cloudMsg('Comment failed: ' + e.message, false); }
+  }
+
+  async function cloudSetStatus(id, status) {
+    try { await cloud.fs.updateDoc(cloud.fs.doc(cloud.db, 'ideas', id), { status }); }
+    catch (e) { cloudMsg('Status change failed: ' + e.message, false); }
+  }
+
+  async function cloudSeedRoadmap() {
+    if (!cloud.isAdmin) return;
+    if (boardState.items.length && !confirm('Board already has items. Add the starter roadmap anyway?')) return;
+    const { doc, collection, writeBatch, serverTimestamp } = cloud.fs;
+    const b = writeBatch(cloud.db);
+    SEED_FEATURES.forEach((f) => {
+      b.set(doc(collection(cloud.db, 'ideas')), {
+        title: f.title, desc: f.desc, category: f.category, status: f.status, votes: 0,
+        author: 'Waltteri · WLTR', ownerUid: cloud.uid, createdAt: serverTimestamp(),
+      });
+    });
+    try { await b.commit(); cloudMsg('Starter roadmap added (0 votes).', true); }
+    catch (e) { cloudMsg('Seed failed: ' + e.message, false); }
+  }
+
+  async function cloudAdminToggle() {
+    if (!cloud.auth) return;
+    const { GoogleAuthProvider, signInWithPopup, signOut, signInAnonymously } = cloud.au;
+    try {
+      if (cloud.isAdmin) { await signOut(cloud.auth); await signInAnonymously(cloud.auth); }
+      else await signInWithPopup(cloud.auth, new GoogleAuthProvider());
+    } catch (e) { cloudMsg('Sign-in failed: ' + e.message, false); }
+  }
+
   function loadBoardState() {
+    if (CLOUD) { boardState.items = []; return; }
     try {
       const raw = JSON.parse(localStorage.getItem(BOARD_KEY) || 'null');
       if (raw && Array.isArray(raw.items)) {
@@ -483,6 +732,7 @@
   }
 
   function saveBoardState() {
+    if (CLOUD) return;
     try {
       localStorage.setItem(BOARD_KEY, JSON.stringify(boardState));
     } catch (_) {}
@@ -502,6 +752,7 @@
   }
 
   function toggleVote(id) {
+    if (CLOUD) { cloudVote(id); return; }
     const item = boardState.items.find((x) => x.id === id);
     if (!item) return;
     if (hasVoted(id)) {
@@ -574,8 +825,8 @@
     if (filtered.length === 0) {
       listEl.innerHTML = `
         <div class="glass-card empty-board-state">
-          <strong>No matching requests yet.</strong>
-          <p>Be the first to suggest it using the form on the left!</p>
+          <strong>${CLOUD && !cloud.db ? 'Loading the board…' : 'No requests here yet.'}</strong>
+          <p>${CLOUD && !cloud.db ? 'Connecting to the live board.' : 'Be the first to suggest something using the form on the left!'}</p>
         </div>
       `;
       return;
@@ -610,7 +861,8 @@
           <div class="feat-footer">
             <span>By ${escapeHtml(it.author || 'Anonymous Lifter')} · ${formatRelativeTime(it.createdAt)}</span>
             <div class="feat-actions">
-              ${it.own ? `<button type="button" class="delete-own-btn" data-delete="${escapeHtml(it.id)}">Delete</button>` : ''}
+              ${cloud.isAdmin ? `<select class="board-select status-edit" data-status-for="${escapeHtml(it.id)}" aria-label="Change status">${Object.keys(STATUS_META).map((k) => `<option value="${k}"${k === it.status ? ' selected' : ''}>${STATUS_META[k].label}</option>`).join('')}</select>` : ''}
+              ${(it.own || cloud.isAdmin) ? `<button type="button" class="delete-own-btn" data-delete="${escapeHtml(it.id)}">Delete</button>` : ''}
               <button type="button" class="comment-toggle-btn" data-thread="${escapeHtml(it.id)}">
                 💬 ${comments.length} ${comments.length === 1 ? 'comment' : 'comments'}
               </button>
@@ -624,6 +876,7 @@
                   <div class="comment-head">
                     <span>${escapeHtml(c.author)}</span>
                     ${c.founder ? '<span class="founder-pill">FOUNDER</span>' : ''}
+                    ${cloud.isAdmin && c.id ? `<button type="button" class="delete-own-btn" data-del-comment="${escapeHtml(c.id)}" data-del-idea="${escapeHtml(it.id)}">Remove</button>` : ''}
                   </div>
                   <div>${escapeHtml(c.text)}</div>
                 </div>
@@ -645,6 +898,11 @@
 
   function initFeatureBoard() {
     loadBoardState();
+    if (CLOUD) {
+      initCloud();
+      const lg = document.getElementById('admin-login');
+      if (lg) { lg.hidden = false; lg.addEventListener('click', (e) => { e.preventDefault(); cloudAdminToggle(); }); }
+    }
 
     const listEl = document.getElementById('feature-list');
     const form = document.getElementById('feature-form');
@@ -737,6 +995,20 @@
           return;
         }
 
+        if (CLOUD) {
+          cloudSubmit({ title, desc, author, category: selectedCat }).then((err) => {
+            if (err) { cloudMsg(err, false); return; }
+            titleInput.value = '';
+            descInput.value = '';
+            if (charCount) charCount.textContent = '0';
+            if (similarBox) similarBox.setAttribute('hidden', '');
+            uiFilter.status = 'all'; uiFilter.category = 'all'; uiFilter.search = ''; uiFilter.sort = 'newest';
+            const sortSel2 = document.getElementById('board-sort'); if (sortSel2) sortSel2.value = 'newest';
+            cloudMsg('✓ Posted to the board for everyone to see!', true);
+          });
+          return;
+        }
+
         const newId = 'usr_' + Date.now();
         const newItem = {
           id: newId,
@@ -805,7 +1077,18 @@
           return;
         }
 
+        const dcBtn = e.target.closest('[data-del-comment]');
+        if (dcBtn && CLOUD) {
+          cloudDeleteComment(dcBtn.getAttribute('data-del-idea'), dcBtn.getAttribute('data-del-comment'));
+          return;
+        }
+
         const delBtn = e.target.closest('[data-delete]');
+        if (delBtn && CLOUD) {
+          const id = delBtn.getAttribute('data-delete');
+          if (confirm('Delete this idea together with its votes and comments?')) cloudDeleteIdea(id);
+          return;
+        }
         if (delBtn) {
           const id = delBtn.getAttribute('data-delete');
           boardState.items = boardState.items.filter((x) => !(x.id === id && x.own));
@@ -813,6 +1096,11 @@
           saveBoardState();
           renderBoard();
         }
+      });
+
+      listEl.addEventListener('change', (e) => {
+        const sel = e.target.closest('[data-status-for]');
+        if (sel && CLOUD && cloud.isAdmin) cloudSetStatus(sel.getAttribute('data-status-for'), sel.value);
       });
 
       listEl.addEventListener('submit', (e) => {
@@ -824,6 +1112,7 @@
         const text = (input?.value || '').trim();
         if (!text) return;
 
+        if (CLOUD) { cloudComment(id, text); input.value = ''; return; }
         const item = boardState.items.find((x) => x.id === id);
         if (!item) return;
         if (!Array.isArray(item.comments)) item.comments = [];
