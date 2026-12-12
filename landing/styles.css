@@ -3007,3 +3007,24 @@ html[data-theme="blush"] .float-chip {
 .status-edit { height: 30px; padding: 0 8px; font-size: 12px; }
 .comment-head .delete-own-btn { margin-left: auto; font-size: 11px; padding: 2px 8px; }
 #admin-login { color: var(--text-faint); }
+
+/* ── MOBILE: theme popover always fits on screen ── */
+@media (max-width: 680px) {
+  .theme-dropdown-wrap { position: static; }
+  .theme-popover {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 8px);
+    width: auto;
+    max-height: calc(100vh - 100px);
+    max-height: calc(100dvh - 100px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    padding: 14px;
+    border-radius: 22px;
+  }
+  .theme-mini-grid { grid-template-columns: repeat(3, 1fr); }
+}
+html, body { overflow-x: clip; }
