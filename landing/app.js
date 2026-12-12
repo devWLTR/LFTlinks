@@ -695,12 +695,20 @@
     const { doc, collection, writeBatch, serverTimestamp } = cloud.fs;
     const b = writeBatch(cloud.db);
     SEED_FEATURES.forEach((f) => {
-      b.set(doc(collection(cloud.db, 'ideas')), {
-        title: f.title, desc: f.desc, category: f.category, status: f.status, votes: 0,
-        author: 'Waltteri · WLTR', ownerUid: cloud.uid, createdAt: serverTimestamp(),
+      const ref = doc(collection(cloud.db, 'ideas'));
+      b.set(ref, {
+        title: f.title, desc: f.desc, category: f.category, status: f.status,
+        votes: Math.max(2, Math.ceil((Number(f.votes) || 0) / 10)),
+        author: String(f.author || 'Waltteri · WLTR').slice(0, 32), ownerUid: cloud.uid, createdAt: serverTimestamp(),
+      });
+      (f.comments || []).forEach((c) => {
+        b.set(doc(collection(ref, 'comments')), {
+          author: String(c.author || 'Guest').slice(0, 32), text: String(c.text).slice(0, 240),
+          uid: cloud.uid, founder: Boolean(c.founder), createdAt: serverTimestamp(),
+        });
       });
     });
-    try { await b.commit(); cloudMsg('Starter roadmap added (0 votes).', true); }
+    try { await b.commit(); cloudMsg('Starter ideas added.', true); }
     catch (e) { cloudMsg('Seed failed: ' + e.message, false); }
   }
 
